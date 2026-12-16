@@ -184,9 +184,17 @@ body { margin: 0; background: #130e52; }
 </style>
 <style>
 /* results page additions */
+.rs-kpis { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+.rs-kpis .sl-kpi.big { grid-column: auto; grid-row: auto; }
+.rs-kpis .sl-kpi:not(.big) { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+@media (max-width: 860px) { .rs-kpis { grid-template-columns: minmax(0, 1fr); } }
+.rs-minor { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); }
+.rs-minor div { display: flex; align-items: baseline; gap: 7px; }
+.rs-minor b { font-size: 16px; font-weight: 700; color: #c9ccff; }
+.rs-minor span { font-size: 12px; color: #9fa3d6; }
+.sl-dept-stats div.minor b { font-size: 16px; color: #c9ccff; }
+.sl-dept-stats div.minor span { color: #9fa3d6; font-weight: 400; }
 .rs-legend i.rs-sw { display: inline-block; width: 12px; height: 12px; margin-inline-end: 6px; vertical-align: middle; }
-.rs-kpi-warn .n { color: #c22746 !important; }
-.rs-kpi-wd .n { color: #b8336a !important; }
 .rs-tbl-wrap { overflow: auto; max-height: 620px; background: #fff; border: 1px solid var(--line); }
 .rs-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .rs-tbl th, .rs-tbl td { padding: 8px 10px; border-bottom: 1px solid #eceef5; text-align: center; white-space: nowrap; }
@@ -196,7 +204,7 @@ body { margin: 0; background: #130e52; }
 .rs-tbl tr.reg td { background: var(--deep); color: var(--mint); font-weight: 800; }
 .rs-tbl tr.dept { cursor: pointer; }
 .rs-tbl tr.dept:hover td, .rs-tbl tr.dept.sel td { background: #e4e6ff; }
-.rs-tbl td.pend { color: #c22746; font-weight: 800; }
+.rs-tbl td.pend { color: var(--mut); }
 .rs-tbl td.z { color: #c3c7da; }
 .rs-bar { display: inline-block; height: 8px; background: #eceef5; width: 90px; vertical-align: middle; margin-inline-start: 8px; position: relative; overflow: hidden; }
 .rs-bar i { position: absolute; inset: 0 auto 0 0; background: var(--blue2); }
@@ -275,18 +283,21 @@ body { margin: 0; background: #130e52; }
    <div class="sl-flt"><button class="sl-btn" id="resetBtn"><span data-ar>إعادة الضبط</span><span data-en hidden>Reset</span></button></div>
   </div>
 
-  <section class="sl-kpis" aria-label="المؤشرات">
-   <div class="sl-kpi big"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><div class="n" id="kPlayed">—</div><div class="l"><span data-ar>المباريات الملعوبة</span><span data-en hidden>Matches played</span></div><div class="s" id="kPlayedS">—</div><div class="s" id="kDone">—</div></div>
-   <div class="sl-kpi rs-kpi-wd"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M12 4v4"/><circle cx="12" cy="14" r="6"/><path d="M9.5 11.5l5 5M14.5 11.5l-5 5"/></svg></div><div class="n" id="kWd1">—</div><div class="l"><span data-ar>انسحاب فريق واحد</span><span data-en hidden>One team withdrew</span></div><div class="s" id="kWd1S">—</div></div>
-   <div class="sl-kpi rs-kpi-wd"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></div><div class="n" id="kWd2">—</div><div class="l"><span data-ar>انسحاب الفريقين</span><span data-en hidden>Both teams withdrew</span></div><div class="s" id="kWd2S">—</div></div>
-   <div class="sl-kpi rs-kpi-warn"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></div><div class="n" id="kPend">—</div><div class="l"><span data-ar>نتائج لم تُرصد بعد</span><span data-en hidden>Results not yet recorded</span></div><div class="s"><span data-ar>مباريات مضى موعدها دون نتيجة</span><span data-en hidden>Past matches without a result</span></div></div>
+  <section class="sl-kpis rs-kpis" aria-label="المؤشرات">
+   <div class="sl-kpi big rs-main"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><div class="n" id="kPlayed">—</div><div class="l"><span data-ar>المباريات الملعوبة</span><span data-en hidden>Matches played</span></div><div class="s" id="kPlayedS">—</div>
+    <div class="rs-minor">
+     <div><b id="kWd1">—</b><span data-ar>انسحاب فريق واحد</span><span data-en hidden>One team withdrew</span></div>
+     <div><b id="kWd2">—</b><span data-ar>انسحاب الفريقين</span><span data-en hidden>Both teams withdrew</span></div>
+     <div><b id="kPend">—</b><span data-ar>نتائج لم تُرصد بعد</span><span data-en hidden>Results not yet recorded</span></div>
+    </div>
+   </div>
    <div class="sl-kpi"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="n" id="kUp">—</div><div class="l"><span data-ar>المباريات المتبقية</span><span data-en hidden>Remaining matches</span></div><div class="s" id="kUpS">—</div></div>
   </section>
 
   <div class="sl-card" id="daily">
    <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 17V11M11 17V7M15 17v-4M19 17V9"/></svg><span data-ar>حالة نتائج المباريات يومياً</span><span data-en hidden>Daily result status</span></h3>
    <p class="note"><span data-ar>لكل يوم: المباريات الملعوبة، والانسحابات، والمباريات التي مضى موعدها ولم تُرصد نتيجتها. اضغط على أي يوم لعرض نتائجه في صفحة الإدارة.</span><span data-en hidden>For each day: matches played, withdrawals, and past matches whose result has not been recorded. Click a day to show its results in the department view.</span></p>
-   <div class="sl-legend rs-legend"><span><i class="rs-sw" style="background:#0fbf8a"></i><span data-ar>لُعبت</span><span data-en hidden>Played</span></span><span><i class="rs-sw" style="background:#e0315f"></i><span data-ar>انسحاب فريق</span><span data-en hidden>One team withdrew</span></span><span><i class="rs-sw" style="background:#7a0f30"></i><span data-ar>انسحاب الفريقين</span><span data-en hidden>Both withdrew</span></span><span><i class="rs-sw" style="background:#f2c230"></i><span data-ar>لم تُرصد</span><span data-en hidden>Not recorded</span></span><span><i class="rs-sw" style="background:#d4d8f5"></i><span data-ar>قادمة</span><span data-en hidden>Upcoming</span></span></div>
+   <div class="sl-legend rs-legend"><span><i class="rs-sw" style="background:#0fbf8a"></i><span data-ar>لُعبت</span><span data-en hidden>Played</span></span><span><i class="rs-sw" style="background:#d7b4c3"></i><span data-ar>انسحاب فريق</span><span data-en hidden>One team withdrew</span></span><span><i class="rs-sw" style="background:#b394a4"></i><span data-ar>انسحاب الفريقين</span><span data-en hidden>Both withdrew</span></span><span><i class="rs-sw" style="background:#e9dcae"></i><span data-ar>لم تُرصد</span><span data-en hidden>Not recorded</span></span><span><i class="rs-sw" style="background:#d4d8f5"></i><span data-ar>قادمة</span><span data-en hidden>Upcoming</span></span></div>
    <div class="sl-daily" id="dailyChart"></div>
   </div>
 
@@ -301,9 +312,9 @@ body { margin: 0; background: #130e52; }
     <div><h2 id="dName">—</h2><div class="reg" id="dReg">—</div></div>
     <div class="sl-dept-stats">
      <div><b id="dPlayed">—</b><span data-ar>ملعوبة</span><span data-en hidden>Played</span></div>
-     <div><b id="dWd1">—</b><span data-ar>انسحاب فريق</span><span data-en hidden>One withdrew</span></div>
-     <div><b id="dWd2">—</b><span data-ar>انسحاب الفريقين</span><span data-en hidden>Both withdrew</span></div>
-     <div><b id="dPend">—</b><span data-ar>لم تُرصد</span><span data-en hidden>Not recorded</span></div>
+     <div class="minor"><b id="dWd1">—</b><span data-ar>انسحاب فريق</span><span data-en hidden>One withdrew</span></div>
+     <div class="minor"><b id="dWd2">—</b><span data-ar>انسحاب الفريقين</span><span data-en hidden>Both withdrew</span></div>
+     <div class="minor"><b id="dPend">—</b><span data-ar>لم تُرصد</span><span data-en hidden>Not recorded</span></div>
     </div>
     <button class="sl-x" id="dClose" aria-label="إغلاق">×</button>
    </div>
@@ -392,16 +403,15 @@ body { margin: 0; background: #130e52; }
   var tally = function (rows) { var t = { 0: 0, 1: 0, 2: 0, p: 0, u: 0, 4: 0, 5: 0, all: 0 }; rows.forEach(function (c) { t[cls(c.o, c.d)] += c.n; t.all += c.n; }); return t; };
   var renderKPIs = function () {
     var t = T(), k = tally(FC), done = k[0] + k[1] + k[2];
-    setT('kPlayed', n(k[0])); setT('kPlayedS', t.ofTotal(k.all, pc(k[0], k.all))); setT('kDone', t.done(done));
-    setT('kWd1', n(k[1])); setT('kWd1S', t.share(pc(k[1], done)));
-    setT('kWd2', n(k[2])); setT('kWd2S', t.share(pc(k[2], done)));
+    setT('kPlayed', n(k[0])); setT('kPlayedS', t.ofTotal(k.all, pc(k[0], k.all)));
+    setT('kWd1', n(k[1])); setT('kWd2', n(k[2]));
     setT('kPend', n(k.p)); setT('kUp', n(k.u)); setT('kUpS', t.upS(k[4] + k[5]));
     setT('asof', (D.results_updated || D.updated || '—').split('-').join('/'));
   };
 
   // ---------- daily stacked chart ----------
   var chart = document.getElementById('dailyChart');
-  var COLORS = { 0: '#0fbf8a', 1: '#e0315f', 2: '#7a0f30', p: '#f2c230', u: '#d4d8f5' };
+  var COLORS = { 0: '#0fbf8a', 1: '#d7b4c3', 2: '#b394a4', p: '#e9dcae', u: '#d4d8f5' };
   var ORDER = [0, 1, 2, 'p', 'u'];
   var renderDaily = function () {
     var per = []; for (var i = 0; i < ND; i++) per.push({ 0: 0, 1: 0, 2: 0, p: 0, u: 0, all: 0 });
