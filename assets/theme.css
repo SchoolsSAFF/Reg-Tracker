@@ -1,0 +1,219 @@
+/* =====================================================================
+   Schools League — shared visual theme (Brand Uplift 2026)
+   One primary colour, neutral surfaces, calm status colours.
+   Loaded last by every page, so it only restyles: no layout or data changes.
+   ===================================================================== */
+
+/* ---- tokens ---- */
+.sl {
+  /* neutrals */
+  --bg: #F4F5F8;          /* page background */
+  --surface: #FFFFFF;     /* cards, tables */
+  --surface-2: #F8F9FB;   /* table heads, subtle fills */
+  --border: #E3E6EC;
+  --text: #1B1E1D;        /* brand near-black */
+  --text-2: #5D6372;      /* secondary text, ≥ 6:1 on white */
+  --text-3: #8A90A0;      /* hints */
+  /* primary (brand blue — also the boys colour) */
+  --primary: #1010BF;
+  --primary-hover: #0B0B96;
+  --primary-soft: #A9ABF2;
+  --primary-tint: #ECEDFC;
+  /* brand accent: used only as a thin highlight on the header */
+  --accent: #17DDA9;
+  /* gender */
+  --boys: #1010BF;  --boys-tint: #ECEDFC;
+  --girls: #B4209F; --girls-tint: #FBE8F8;   /* brand #FF00F3, deepened for legibility */
+  /* status */
+  --ok: #23845F;     --ok-bg: #E6F4EE;     --ok-fill: #2E9E78;    /* success */
+  --warn: #946200;   --warn-bg: #FFF4D6;   --warn-fill: #E2A93B;  /* alert */
+  --late: #B3541A;   --late-bg: #FDEEE3;   --late-fill: #E0864A;  /* delay */
+  --risk: #B4232F;   --risk-bg: #FCE8EA;   --risk-fill: #D0505A;  /* risk */
+  --neutral-bg: #EEF0F4; --neutral-fill: #C5CAD5;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(27, 30, 29, .05);
+
+  /* map the pages' original variables onto the tokens */
+  --ink: var(--bg); --panel: var(--surface); --panel2: var(--surface-2); --line: var(--border);
+  --tx: var(--text); --mut: var(--text-2); --mint: var(--primary); --yel: var(--warn);
+  --blue: var(--primary); --blue2: var(--primary); --red: var(--risk); --deep: var(--text);
+
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: 'Readex Pro', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif !important;
+}
+body { background: #F4F5F8; }
+.sl ::selection { background: var(--primary-tint); }
+
+/* ---- header: the one brand-coloured band ---- */
+.sl .sl-top { background: var(--primary); box-shadow: inset 0 -3px 0 var(--accent); }
+.sl .sl-top h1 { font-weight: 700; letter-spacing: 0; }
+.sl .sl-top p { color: rgba(255, 255, 255, .78); }
+.sl .sl-nav { border-color: rgba(255, 255, 255, .35); border-radius: 8px; overflow: hidden; }
+.sl .sl-nav a { font-weight: 600; }
+.sl .sl-nav a + a { border-inline-start-color: rgba(255, 255, 255, .35); }
+.sl .sl-nav a:hover { background: rgba(255, 255, 255, .1); }
+.sl .sl-nav a.on { background: #fff; color: var(--primary); }
+
+/* ---- filters and buttons ---- */
+.sl .sl-flt .lab { color: var(--text-2); font-weight: 600; letter-spacing: 0; }
+.sl .sl-tab { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-weight: 600; }
+.sl .sl-tab:hover { border-color: var(--primary); color: var(--primary); }
+.sl .sl-tab.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.sl select { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-weight: 600; }
+.sl .sl-btn { background: var(--primary); color: #fff; border-radius: 8px; font-weight: 600; }
+.sl .sl-btn:hover { background: var(--primary-hover); }
+.sl button:focus-visible, .sl a:focus-visible, .sl select:focus-visible, .sl input:focus-visible, .sl [tabindex]:focus-visible { outline: 2px solid var(--primary) !important; outline-offset: 2px; }
+.sl input.search { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.sl input.search:focus { border-color: var(--primary); }
+.sl .sl-chip { background: var(--primary-tint); color: var(--primary); border-radius: 999px; font-weight: 600; }
+
+/* ---- notes ---- */
+.sl .sl-note { background: var(--surface); border: 1px solid var(--border) !important; border-inline-start: 3px solid var(--primary) !important; color: var(--text); border-radius: var(--radius); }
+.sl .sl-note .ic { color: var(--primary); }
+.sl .sl-note.sample { background: var(--warn-bg); border-color: #F1DFA6 !important; border-inline-start-color: var(--warn-fill) !important; color: var(--warn); }
+.sl .sl-note.sample .ic { color: var(--warn); }
+
+/* ---- KPI cards ---- */
+.sl .sl-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.sl .sl-kpi .ki { background: var(--primary-tint); color: var(--primary); border-radius: 10px; }
+.sl .sl-kpi .ki.b { background: var(--boys-tint); color: var(--boys); }
+.sl .sl-kpi .ki.g { background: var(--girls-tint); color: var(--girls); }
+.sl .sl-kpi .n { color: var(--primary); font-weight: 700; }
+.sl .sl-kpi .l { color: var(--text-2); font-weight: 600; }
+.sl .sl-kpi .s { color: var(--text-2); }
+.sl .sl-kpi .d { color: var(--ok); }
+.sl .sl-kpi.big { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--primary); }
+.sl .sl-kpi.big .ki { background: var(--primary-tint); color: var(--primary); }
+.sl .sl-kpi.big .n { color: var(--primary); }
+.sl .sl-kpi.big .l { color: var(--text); }
+.sl .sl-kpi.big .s { color: var(--text-2); }
+.sl .sl-kpi.big .d.pos { color: var(--ok); }
+.sl .sl-kpi.big .d.neg { color: var(--risk); }
+.sl .sl-kpi.big .d.muted { color: var(--text-3); }
+.sl .rs-minor { border-top-color: var(--border); }
+.sl .rs-minor b { color: var(--text-2); }
+.sl .rs-minor span { color: var(--text-3); }
+
+/* ---- cards, headings, legends ---- */
+.sl .sl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.sl .sl-card h3 { color: var(--text); font-weight: 700; border: 0 !important; padding: 0 !important; letter-spacing: 0; }
+.sl .sl-card h3 .ic { color: var(--primary); }
+.sl .sl-card .note, .sl .sl-legend { color: var(--text-2); }
+.sl .sl-foot { color: var(--text-3); }
+
+/* ---- horizontal bars (registration page) ---- */
+.sl .sl-bar .track { background: var(--neutral-bg); border-radius: 4px; }
+.sl .sl-bar .fill { background: var(--boys); border-radius: 4px; }
+.sl .sl-bar .fill.g { background: var(--girls); }
+.sl .sl-bar .fill.n { background: var(--warn-fill); }
+.sl .sl-bar .fill.ok { background: var(--ok-fill); }
+.sl .sl-bar .fill.bad { background: var(--risk-fill); }
+.sl .sl-bar.clk:hover { background: var(--surface-2); }
+.sl .sl-legend i { border-radius: 3px; }
+
+/* ---- tables ---- */
+.sl th { background: var(--surface-2) !important; color: var(--text-2) !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.sl th, .sl td { border-bottom-color: var(--border) !important; }
+.sl tbody tr:hover { background: var(--primary-tint); }
+.sl .sl-tblwrap, .sl .sl-mx-wrap, .sl .rs-tbl-wrap, .sl .sl-sched-wrap { border-color: var(--border) !important; border-radius: 8px; }
+.sl .pos { color: var(--ok); } .sl .neg { color: var(--risk); }
+
+/* ---- status pills: one meaning, one colour, on every page ---- */
+.sl .st, .sl .sl-pill, .sl .rs-pill { border-radius: 999px; font-weight: 600; }
+.sl .st-0 { background: var(--neutral-bg); color: var(--text-2); }
+.sl .st-1 { background: var(--risk-bg); color: var(--risk); }
+.sl .st-2 { background: var(--warn-bg); color: var(--warn); }
+.sl .st-3 { background: var(--primary-tint); color: var(--primary); }
+.sl .st-4 { background: var(--ok-bg); color: var(--ok); }
+.sl .st-5 { background: var(--ok-fill); color: #fff; }
+.sl .sl-pill.s0, .sl .rs-pill.up { background: var(--primary-tint); color: var(--primary); }   /* scheduled / upcoming */
+.sl .sl-pill.s1, .sl .rs-pill.o0 { background: var(--ok-bg); color: var(--ok); }               /* played */
+.sl .sl-pill.s2, .sl .rs-pill.pend { background: var(--warn-bg); color: var(--warn); }        /* ongoing / not recorded */
+.sl .sl-pill.s3, .sl .rs-pill.o4, .sl .rs-pill.o5 { background: var(--neutral-bg); color: var(--text-2); } /* planned / postponed / cancelled */
+.sl .rs-pill.o1, .sl .rs-pill.o2 { background: var(--neutral-bg); color: var(--text-2); }    /* withdrawals: informative, not alarming */
+
+/* ---- gender tags ---- */
+.sl .sl-sched .cat { border-radius: 999px; }
+.sl .sl-sched .cat.b { background: var(--boys-tint); color: var(--boys); }
+.sl .sl-sched .cat.g { background: var(--girls-tint); color: var(--girls); }
+
+/* ---- schedule page ---- */
+.sl .sl-mx thead th, .sl .sl-mx thead .c-dept, .sl .sl-mx thead .c-tot, .sl .sl-mx tfoot td { background: var(--surface-2) !important; color: var(--text-2) !important; }
+.sl .sl-mx .c-dept { background: var(--surface); border-color: var(--border) !important; }
+.sl .sl-mx .c-tot { background: var(--surface-2); color: var(--text); border-color: var(--border) !important; }
+.sl .sl-mx tbody tr.reg td, .sl .sl-mx tbody tr.reg td.c-dept, .sl .sl-mx tbody tr.reg td.c-tot { background: var(--neutral-bg) !important; color: var(--text) !important; }
+.sl .sl-mx tbody tr.reg td.v.z { color: var(--text-3) !important; }
+.sl .sl-mx tbody td.v { color: var(--text); }
+.sl .sl-mx tbody td.v.z { color: #CDD1DA; }
+.sl .sl-mx tbody tr.dept:hover td.c-dept { background: var(--primary-tint); }
+.sl .sl-mx tbody tr.dept.sel td.c-dept { background: var(--primary); color: #fff; }
+.sl .sl-mx .col-sel { box-shadow: inset 2px 0 0 var(--primary), inset -2px 0 0 var(--primary); }
+.sl .sl-mx thead th.col-sel { background: var(--primary) !important; color: #fff !important; }
+.sl .sl-mx thead th.col-sel .wd { color: rgba(255, 255, 255, .8); }
+.sl .sl-mx thead th.today { box-shadow: inset 0 -3px 0 var(--primary); }
+.sl .sl-mx thead th.today .wd { color: var(--primary); }
+.sl .sl-mx tfoot td { border-top-color: var(--text-3) !important; }
+.sl .sl-ramp { background: linear-gradient(to left, #1010BF, #ECEDFC); }
+.sl.en .sl-ramp { background: linear-gradient(to right, #ECEDFC, #1010BF); }
+
+/* ---- department panels (schedule + results) ---- */
+.sl section.sl-dept { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: var(--radius); }
+.sl .sl-dept-head { background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); }
+.sl .sl-dept-head h2 { color: var(--text); }
+.sl .sl-dept-head .reg { color: var(--text-2); }
+.sl .sl-dept-stats b { color: var(--primary); }
+.sl .sl-dept-stats span { color: var(--text-2); }
+.sl .sl-dept-stats div.minor b { color: var(--text-2); }
+.sl .sl-dept-stats div.minor span { color: var(--text-3); }
+.sl .sl-x { border-color: var(--border); color: var(--text-2); border-radius: 8px; }
+.sl .sl-x:hover { border-color: var(--primary); color: var(--primary); }
+.sl .sl-dept-body h4, .sl .rs-sec h4 { color: var(--text); font-weight: 700; }
+.sl .sl-day { background: var(--surface); border-color: var(--border); color: var(--text); border-radius: 8px; }
+.sl .sl-day .c { background: var(--primary-tint); color: var(--primary); border-radius: 999px; }
+.sl .sl-day.today { border-color: var(--primary); }
+.sl .sl-day.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.sl .sl-day.on .wd { color: rgba(255, 255, 255, .8); }
+.sl .sl-day.on .c { background: #fff; color: var(--primary); }
+.sl .sl-sched th { background: var(--surface-2) !important; }
+.sl .sl-sched tbody tr:hover, .sl .sl-sched tbody tr.on { background: var(--primary-tint); }
+.sl .sl-noloc { background: var(--warn-bg); color: var(--warn); border-radius: 8px; font-weight: 600; }
+.sl .sl-venues { border-color: var(--border); border-radius: 8px; }
+.sl .sl-venues li:hover, .sl .sl-venues li.on { background: var(--primary-tint); }
+.sl .sl-venues li b { color: var(--primary); }
+.sl .sl-map { border-color: var(--border); border-radius: 8px; }
+.sl .sl-mk.on { background: var(--primary); border-color: #fff; }
+.sl .sl-mk.off { background: var(--neutral-fill); border-color: #fff; }
+.sl .sl-mk.hl { background: var(--accent); color: var(--text); border-color: var(--primary); }
+.sl .sl-tip { border-color: var(--border); border-radius: 8px; box-shadow: 0 4px 14px rgba(27, 30, 29, .12); }
+.sl .sl-tip b { color: var(--primary); }
+
+/* ---- results page ---- */
+.sl .rs-tbl th { background: var(--surface-2) !important; }
+.sl .rs-tbl tr.reg td { background: var(--neutral-bg); color: var(--text); }
+.sl .rs-tbl tr.dept:hover td, .sl .rs-tbl tr.dept.sel td { background: var(--primary-tint); }
+.sl .rs-tbl td.z { color: #CDD1DA; }
+.sl .rs-bar { background: var(--neutral-bg); border-radius: 4px; }
+.sl .rs-bar i { background: var(--ok-fill); }
+.sl .rs-lg { background: var(--surface); border-color: var(--border); color: var(--text); border-radius: 8px; }
+.sl .rs-lg.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.sl .rs-lg.on .c { color: rgba(255, 255, 255, .75); }
+.sl .rs-group { border-color: var(--border); border-radius: 8px; overflow: hidden; }
+.sl .rs-group h5 { background: var(--surface-2); color: var(--text); }
+.sl .rs-st td.pts { color: var(--primary); }
+.sl .rs-st tr.lead td.pos { box-shadow: inset -3px 0 0 var(--ok-fill); }
+.sl.en .rs-st tr.lead td.pos { box-shadow: inset 3px 0 0 var(--ok-fill); }
+.sl .rs-wd { border-radius: 999px; }
+.sl .rs-wd.w1 { background: var(--warn-bg); color: var(--warn); }
+.sl .rs-wd.w4 { background: var(--risk-bg); color: var(--risk); }
+.sl .rs-tie { color: var(--warn); }
+.sl .rs-res td.sc { color: var(--text); }
+.sl .rs-res td.vs.win { color: var(--primary); }
+.sl .rs-res td.vs.wd { color: var(--text-3); }
+.sl .rs-rules b { color: var(--text); }
+
+/* ---- charts drawn in SVG ---- */
+.sl .sl-daily text, .sl .sl-trend text { fill: var(--text-2); }
+
+/* bar values stay on one line */
+.sl .sl-bar .val { width: auto; min-width: 110px; white-space: nowrap; }
