@@ -169,7 +169,7 @@
 
   <div class="sl-kpis" id="kpis">
    <div class="sl-kpi big"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="7.5" r="2.5"/><path d="M17.5 13c2.8.2 4.5 1.8 4.5 4.5"/></svg></div><div class="n" data-draw="k_players" data-source="snapshot">—</div><div class="l"><span data-ar>إجمالي اللاعبين واللاعبات</span><span data-en hidden>Total players</span><span data-draw="k_flt1" data-source="snapshot"></span></div><div class="s" data-draw="k_players_sub" data-source="snapshot">—</div><div class="d" data-draw="k_players_delta" data-source="snapshot">—</div></div>
-   <div class="sl-kpi big"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="n" data-draw="k_teams" data-source="snapshot">—</div><div class="l"><span data-ar>إجمالي الفرق المسجلة</span><span data-en hidden>Total teams registered</span><span data-draw="k_flt2" data-source="snapshot"></span></div><div class="s" data-draw="k_teams_sub" data-source="snapshot">—</div><div class="d" data-draw="k_teams_delta" data-source="snapshot">—</div></div>
+   <div class="sl-kpi big"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="n" data-draw="k_teams" data-source="snapshot">—</div><div class="l"><span data-ar>إجمالي الفرق المسجلة</span><span data-en hidden>Total teams registered</span><span data-draw="k_flt2" data-source="snapshot"></span></div><div class="s" data-draw="k_teams_sub" data-source="snapshot">—</div></div>
    <div class="sl-kpi"><div class="ki b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><div class="n" data-draw="k_bp" data-source="snapshot">—</div><div class="l"><span data-ar>اللاعبون (بنين)</span><span data-en hidden>Players (boys)</span></div><div class="s" data-draw="k_bp_sub" data-source="snapshot">—</div></div>
    <div class="sl-kpi"><div class="ki g"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><div class="n" data-draw="k_gp" data-source="snapshot">—</div><div class="l"><span data-ar>اللاعبات (بنات)</span><span data-en hidden>Players (girls)</span></div><div class="s" data-draw="k_gp_sub" data-source="snapshot">—</div></div>
    <div class="sl-kpi"><div class="ki b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="n" data-draw="k_bt" data-source="snapshot">—</div><div class="l"><span data-ar>فرق البنين</span><span data-en hidden>Boys' teams</span></div><div class="s" data-draw="k_bt_sub" data-source="snapshot">—</div></div>
@@ -272,7 +272,7 @@ const ageLabel = (a) => 'U' + a.replace('U', '');
 const LANG = () => P().lang === 'en' ? 'en' : 'ar';
 const TR = { 'بنين': 'Boys', 'بنات': 'Girls', 'لم تبدأ': 'Not started', 'بداية متأخرة': 'Late start', 'بحاجة إلى تسريع': 'Needs acceleration', 'في تقدم': 'In progress', 'قريبة من الاكتمال': 'Near completion', 'مكتملة': 'Completed',
   'كل المناطق': 'All regions', 'كل الإدارات': 'All departments', 'من أصل': 'of', 'مستهدف': 'target', 'منذ': 'since', 'لا يوجد يوم سابق للمقارنة': 'No previous day to compare', 'من': 'of',
-  'اللاعبون (بنين)': 'Players (boys)', 'اللاعبات (بنات)': 'Players (girls)', 'فرق البنين': "Boys' teams", 'فرق البنات': "Girls' teams", 'لا توجد بيانات.': 'No data.', 'اللاعبون': 'Players', 'الفرق': 'Teams', 'أُضيف': 'added' };
+  'اللاعبون (بنين)': 'Players (boys)', 'اللاعبات (بنات)': 'Players (girls)', 'فرق البنين': "Boys' teams", 'فرق البنات': "Girls' teams", 'لا توجد بيانات.': 'No data.', 'اللاعبون': 'Players', 'الفرق': 'Teams', 'أُضيف': 'added', 'زيادة': 'increase', 'انخفاض': 'decrease' };
 const t = (s) => LANG() === 'en' ? (TR[s] ?? s) : s;
 const TRN = {"منطقة الرياض": "Riyadh Region", "محافظة الأفلاج": "Al-Aflaj", "محافظة الخرج": "Al-Kharj", "محافظة الدوادمي": "Al-Dawadmi", "محافظة الزلفي": "Al-Zulfi", "محافظة الغاط": "Al-Ghat", "محافظة القويعية": "Al-Quwaiiyah", "محافظة المجمعة": "Al-Majma'ah", "محافظتي حوطة بني تميم والحريق": "Hotat Bani Tamim & Al-Hariq", "محافظة شقراء": "Shaqra", "محافظة عفيف": "Afif", "محافظة وادي الدواسر": "Wadi Al-Dawasir", "منطقة مكة المكرمة": "Makkah Region", "محافظة جدة": "Jeddah", "محافظة الطائف": "Taif", "محافظة القنفذة": "Al-Qunfudhah", "محافظة الليث": "Al-Lith", "منطقة المدينة المنورة": "Madinah Region", "محافظة العلا": "AlUla", "محافظة المهد": "Mahd Al-Dhahab", "محافظة ينبع": "Yanbu", "منطقة القصيم": "Qassim Region", "محافظة البكيرية": "Al-Bukayriyah", "محافظة الرس": "Al-Rass", "محافظة المذنب": "Al-Mithnab", "محافظة عنيزة": "Unaizah", "المنطقة الشرقية": "Eastern Province", "محافظة الأحساء": "Al-Ahsa", "محافظة حفر الباطن": "Hafar Al-Batin", "منطقة عسير": "Asir Region", "محافظة النماص": "Al-Namas", "محافظة بيشة": "Bisha", "محافظة رجال ألمع": "Rijal Almaa", "محافظة سراة عبيدة": "Sarat Abidah", "محافظة ظهران الجنوب": "Dhahran Al-Janub", "محافظة محايل عسير": "Muhayil Asir", "منطقة تبوك": "Tabuk Region", "منطقة حائل": "Hail Region", "منطقة الحدود الشمالية": "Northern Borders", "منطقة جازان": "Jazan Region", "محافظة صبيا": "Sabya", "منطقة نجران": "Najran Region", "محافظة شرورة": "Sharurah", "منطقة الباحة": "Al-Baha Region", "محافظة المخواة": "Al-Makhwah", "منطقة الجوف": "Al-Jouf Region", "محافظة القريات": "Al-Qurayyat"};
 const tn = (s) => LANG() === 'en' ? (TRN[s] ?? s) : s;
@@ -340,11 +340,18 @@ const delta = (el, now, prev, rows) => {
   el.textContent = (d >= 0 ? '+' : '') + fmt.format(d) + ' ' + t('منذ') + ' ' + rows[0].prev_date.replace(/-/g, '/');
 };
 snap('k_players', (el, rows) => { el.textContent = fmt.format(agg(filt(rows)).players); });
-snap('k_players_sub', (el, rows) => { const a = agg(filt(rows)); el.textContent = t('من أصل') + ' ' + fmt.format(Math.round(a.pt)) + ' ' + t('مستهدف') + ' · ' + pct(a.players, a.pt); });
-snap('k_players_delta', (el, rows) => { const a = agg(filt(rows)); delta(el, a.players, a.pp, rows); });
+const NATIONAL = { players: 200000, teams: 20000 }; // national headline targets, used when no filter is set
+const noFilter = () => { const p = P(); return !p.gender && !p.age && !p.region && !p.dept; };
+snap('k_players_sub', (el, rows) => { const a = agg(filt(rows)); const tg = noFilter() ? NATIONAL.players : a.pt; el.textContent = t('من أصل') + ' ' + fmt.format(Math.round(tg)) + ' ' + t('مستهدف') + ' · ' + pct(a.players, tg); });
+const deltaPct = (el, now, prev) => {
+  if (prev == null || !prev) { el.textContent = '—'; el.className = 'd muted'; return; }
+  const d = (now - prev) / prev * 100;
+  el.className = 'd ' + (d >= 0 ? 'pos' : 'neg');
+  el.textContent = '\u2066' + (d >= 0 ? '+' : '') + (Math.round(d * 10) / 10) + '%\u2069 ' + t(d >= 0 ? 'زيادة' : 'انخفاض');
+};
+snap('k_players_delta', (el, rows) => { const a = agg(filt(rows)); deltaPct(el, a.players, a.pp); });
 snap('k_teams', (el, rows) => { el.textContent = fmt.format(agg(filt(rows)).teams); });
-snap('k_teams_sub', (el, rows) => { const a = agg(filt(rows)); el.textContent = t('من أصل') + ' ' + fmt.format(Math.round(a.tt)) + ' ' + t('مستهدف') + ' · ' + pct(a.teams, a.tt); });
-snap('k_teams_delta', (el, rows) => { const a = agg(filt(rows)); delta(el, a.teams, a.ptm, rows); });
+snap('k_teams_sub', (el, rows) => { const a = agg(filt(rows)); const tg = noFilter() ? NATIONAL.teams : a.tt; el.textContent = t('من أصل') + ' ' + fmt.format(Math.round(tg)) + ' ' + t('مستهدف') + ' · ' + pct(a.teams, tg); });
 const gk = (name, gender, k, tk) => {
   snap(name, (el, rows) => { el.textContent = fmt.format(agg(filt(rows, 'gender').filter((r) => r.gender === gender))[k]); });
   snap(name + '_sub', (el, rows) => { const a = agg(filt(rows, 'gender').filter((r) => r.gender === gender)); el.textContent = pct(a[k], a[tk]) + ' ' + t('من') + ' ' + fmt.format(Math.round(a[tk])); });
