@@ -16,3 +16,9 @@ python3 tools/build_from_live.py Football_All_Games_Details_LIVE_YYYY-MM-DD.xlsx
 
 ## ملفات أخرى
 - `departments.json` — إدارات التعليم الـ47 ومناطقها، ومراكز تقريبية تُستخدم لتوسيط الخريطة فقط.
+
+## الأسماء بالإنجليزية
+عند البناء تُنشأ أسماء المدارس والفرق والملاعب بالإنجليزية تلقائياً (`en_translate.py`):
+- الكلمات العامة تُترجم (ابتدائية → Primary School، الأهلية → Private، لتحفيظ القرآن → Quran Memorization، الثالثة والعشرون → 23rd، بالدمام → , Dammam).
+- أسماء المدارس والملاعب تُكتب بالنقل الصوتي المتعارف عليه (الحكمة → Al-Hikmah)، وألقاب الفرق تُترجم بمعناها (صقور التحدي → Challenge Falcons).
+- لتصحيح كلمة: `en_dictionary.py`. لتصحيح اسم كامل: `en_overrides.json` (الاسم العربي كما في LIVE ← الاسم الإنجليزي).

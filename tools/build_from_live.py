@@ -11,6 +11,9 @@ Coach names are not copied: the site is public.
 import collections, datetime as dt, json, os, re, sys
 from openpyxl import load_workbook
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from en_translate import team_en, field_en, STATS  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', 'control')
 DEPTS = json.load(open(os.path.join(HERE, 'departments.json'), encoding='utf-8'))
@@ -135,6 +138,7 @@ def main(src, locs_path=None):
         'ages': AGES, 'statuses': ['مجدولة', 'أقيمت', 'جارية', 'مخطط لها'],
         'departments': DEPTS, 'dates': dates,
         'fields': [[f['name'], f['dept'], f['mask'], f['n']] + (f['ll'] or []) for f in fields],
+        'fields_en': [field_en(f['name']) for f in fields],
         'cube_fields': ['date', 'dept', 'gender', 'age', 'status', 'count'],
         'cube': [list(k) + [v] for k, v in sorted(cube.items())],
     }
@@ -161,6 +165,7 @@ def main(src, locs_path=None):
         detail = {'dept': di, 'teams': teams, 'rounds': rounds,
                   'match_fields': ['date', 'time', 'field', 'gender', 'age', 'home', 'away', 'status', 'round'],
                   'matches': [[dix[x[0]], x[1], x[3], x[4], x[5], tid(x[6]), tid(x[7]), x[8], rid(x[9])] for x in lst]}
+        detail['teams_en'] = [team_en(t) for t in teams]  # after the matches have filled `teams`
         json.dump(detail, open(os.path.join(ROOT, 'data', f'd{di}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     js = ('/* ملخص جدول المباريات — يُولَّد تلقائياً بواسطة tools/build_from_live.py من تصدير LIVE. */\n'
           'window.CP_DATA = ' + json.dumps(summary, ensure_ascii=False, separators=(',', ':')) + ';\n')
@@ -174,6 +179,7 @@ def main(src, locs_path=None):
         print(f'إدارة غير معروفة «{k}»: {v} مباراة لم تُضمَّن')
     for i in issues:
         print(' -', i)
+    print(f"الأسماء الإنجليزية: {STATS['dict']:,} كلمة من القاموس، {STATS['translit']:,} بالنقل الصوتي")
     print('data.js', os.path.getsize(os.path.join(ROOT, 'data.js')) // 1024, 'KB')
 
 

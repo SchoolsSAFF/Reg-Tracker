@@ -299,6 +299,9 @@ body { margin: 0; background: #130e52; }
   var fullDate = function (s) { var p = s.split('-'); return T().wd[wdi(s)] + ' ' + (+p[2]) + '/' + (+p[1]) + '/' + p[0]; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var gName = function (g) { return g === 0 ? T().boys : T().girls; };
+  var EN = function () { return S.lang === 'en'; };
+  var teamName = function (det, i) { var a = det.teams[i]; if (!a) return T().tbd; return (EN() && det.teams_en && det.teams_en[i]) || a; };
+  var fieldName = function (k) { return (EN() && D.fields_en && D.fields_en[k]) || (FIELDS[k] ? FIELDS[k].name : '—'); };
 
   var pickDay = function () {
     if (TODAY_I >= 0) return TODAY_I;
@@ -527,8 +530,8 @@ body { margin: 0; background: #130e52; }
     } else {
       var LIMIT = 400, shown = day.slice(0, LIMIT);
       var rows = shown.map(function (m) {
-        var f = FIELDS[m[2]] || { name: '—' }, home = det.teams[m[5]] || t.tbd, away = det.teams[m[6]] || t.tbd, rd = det.rounds[m[8]] || ['', ''];
-        return '<tr data-f="' + m[2] + '"' + (S.hl === m[2] ? ' class="on"' : '') + '><td>' + esc(m[1] || '—') + '</td><td><span class="cat ' + (m[3] === 0 ? 'b' : 'g') + '">' + esc(gName(m[3])) + ' ' + esc(D.ages[m[4]]) + '</span></td><td class="rd">' + esc(rd[S.lang === 'en' ? 1 : 0]) + '</td><td class="vs">' + esc(home) + '<i>×</i>' + esc(away) + '</td><td class="fl">' + esc(f.name) + '</td><td><span class="sl-pill s' + m[7] + '">' + esc(t.status[m[7]]) + '</span></td></tr>';
+        var home = teamName(det, m[5]), away = teamName(det, m[6]), rd = det.rounds[m[8]] || ['', ''];
+        return '<tr data-f="' + m[2] + '"' + (S.hl === m[2] ? ' class="on"' : '') + '><td>' + esc(m[1] || '—') + '</td><td><span class="cat ' + (m[3] === 0 ? 'b' : 'g') + '">' + esc(gName(m[3])) + ' ' + esc(D.ages[m[4]]) + '</span></td><td class="rd">' + esc(rd[S.lang === 'en' ? 1 : 0]) + '</td><td class="vs">' + esc(home) + '<i>×</i>' + esc(away) + '</td><td class="fl">' + esc(fieldName(m[2])) + '</td><td><span class="sl-pill s' + m[7] + '">' + esc(t.status[m[7]]) + '</span></td></tr>';
       }).join('');
       wrap.innerHTML = '<table class="sl-sched"><thead><tr><th>' + esc(t.time) + '</th><th>' + esc(t.cat) + '</th><th>' + esc(t.rnd) + '</th><th>' + esc(t.match) + '</th><th>' + esc(t.venue) + '</th><th>' + esc(t.st) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         (day.length > LIMIT ? '<div class="sl-empty">' + esc(t.more(day.length - LIMIT)) + '</div>' : '');
@@ -549,9 +552,9 @@ body { margin: 0; background: #130e52; }
 
   var renderVenueList = function (byF) {
     var ul = document.getElementById('dVenues'), t = T();
-    var ks = Object.keys(byF).map(Number).sort(function (a, b) { return byF[b].length - byF[a].length || FIELDS[a].name.localeCompare(FIELDS[b].name, 'ar'); });
+    var ks = Object.keys(byF).map(Number).sort(function (a, b) { return byF[b].length - byF[a].length || fieldName(a).localeCompare(fieldName(b), EN() ? 'en' : 'ar'); });
     document.getElementById('dVenuesWrap').hidden = !ks.length;
-    ul.innerHTML = ks.map(function (k) { return '<li data-f="' + k + '"' + (S.hl === k ? ' class="on"' : '') + ' tabindex="0"><span>' + esc(FIELDS[k].name) + '</span><b>' + esc(t.venueN(byF[k].length)) + '</b></li>'; }).join('');
+    ul.innerHTML = ks.map(function (k) { return '<li data-f="' + k + '"' + (S.hl === k ? ' class="on"' : '') + ' tabindex="0"><span>' + esc(fieldName(k)) + '</span><b>' + esc(t.venueN(byF[k].length)) + '</b></li>'; }).join('');
     ul.querySelectorAll('li').forEach(function (li) {
       var go = function () {
         focusField(+li.dataset.f);
@@ -580,9 +583,9 @@ body { margin: 0; background: #130e52; }
       var size = c ? Math.min(40, 24 + Math.sqrt(c) * 4) : 14;
       var icon = L.divIcon({ className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2],
         html: '<div class="sl-mk ' + (c ? (hl ? 'on hl' : 'on') : 'off') + '" style="width:' + size + 'px;height:' + size + 'px">' + (c ? c : '') + '</div>' });
-      var pop = '<div class="sl-pop"><b>' + esc(f.name) + '</b><div class="t">' + esc(tn(DEPTS[f.dept].name)) + '</div>' +
-        (c ? '<div class="t">' + esc(t.matchesOn) + ' ' + esc(fullDate(DATES[S.day])) + ': <b>' + n(c) + '</b></div><ul>' + list.slice(0, 30).map(function (m) { var det = CACHE[S.dept]; return '<li>' + esc(m[1]) + ' — ' + esc(gName(m[3])) + ' ' + esc(D.ages[m[4]]) + ': ' + esc(det.teams[m[5]] || t.tbd) + ' × ' + esc(det.teams[m[6]] || t.tbd) + '</li>'; }).join('') + '</ul>' : '<div class="t">' + esc(t.none) + '</div>') + '</div>';
-      var mk = L.marker([f.lat, f.lon], { icon: icon, zIndexOffset: c ? 500 + c : 0, title: f.name, keyboard: true }).bindPopup(pop, { maxWidth: 300 });
+      var pop = '<div class="sl-pop"><b>' + esc(fieldName(k)) + '</b><div class="t">' + esc(tn(DEPTS[f.dept].name)) + '</div>' +
+        (c ? '<div class="t">' + esc(t.matchesOn) + ' ' + esc(fullDate(DATES[S.day])) + ': <b>' + n(c) + '</b></div><ul>' + list.slice(0, 30).map(function (m) { var det = CACHE[S.dept]; return '<li>' + esc(m[1]) + ' — ' + esc(gName(m[3])) + ' ' + esc(D.ages[m[4]]) + ': ' + esc(teamName(det, m[5])) + ' × ' + esc(teamName(det, m[6])) + '</li>'; }).join('') + '</ul>' : '<div class="t">' + esc(t.none) + '</div>') + '</div>';
+      var mk = L.marker([f.lat, f.lon], { icon: icon, zIndexOffset: c ? 500 + c : 0, title: fieldName(k), keyboard: true }).bindPopup(pop, { maxWidth: 300 });
       mk.on('click', function () { focusField(k); });
       mk.addTo(layer); markers[k] = mk; pts.push([f.lat, f.lon]);
     });
