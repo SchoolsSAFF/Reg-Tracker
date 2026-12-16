@@ -144,7 +144,8 @@ body { margin: 0; background: #130e52; }
 .sl-sched th { position: sticky; top: 0; background: var(--panel); color: var(--deep); font-weight: 800; font-size: 11.5px; }
 .sl-sched tbody tr { cursor: pointer; }
 .sl-sched tbody tr:hover, .sl-sched tbody tr.on { background: #e4e6ff; }
-.sl-sched .vs { font-weight: 700; }
+.sl-sched .vs { font-weight: 700; white-space: normal; min-width: 210px; line-height: 1.6; }
+.sl-sched td.fl { white-space: normal; min-width: 130px; }
 .sl-sched .vs i { font-style: normal; color: var(--mut); margin: 0 6px; font-weight: 400; }
 .sl-sched .cat { display: inline-block; padding: 1px 8px; font-size: 11px; font-weight: 700; }
 .sl-sched .cat.b { background: rgba(127,181,255,.25); color: #1f5fc4; }
@@ -152,8 +153,15 @@ body { margin: 0; background: #130e52; }
 .sl-pill { display: inline-block; padding: 2px 10px; font-size: 11px; font-weight: 700; }
 .sl-pill.s0 { background: #e4e6ff; color: var(--blue); }
 .sl-pill.s1 { background: #dafff3; color: #0a7d5a; }
-.sl-pill.s2 { background: #f7ffc2; color: #6e7400; }
-.sl-pill.s3 { background: #ffe3ea; color: #c22746; }
+.sl-pill.s2 { background: #fff3c4; color: #7a5b00; }
+.sl-pill.s3 { background: #eceef5; color: #5b6088; }
+.sl-sched td.rd { color: var(--mut); font-size: 11.5px; white-space: normal; min-width: 100px; }
+.sl-noloc { background: #fff7c2; color: #4d4300; font-size: 12px; line-height: 1.7; padding: 8px 12px; margin-bottom: 8px; font-weight: 700; }
+.sl-venues { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); max-height: 240px; overflow: auto; }
+.sl-venues li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; border-bottom: 1px solid #eceef5; font-size: 12.5px; cursor: pointer; }
+.sl-venues li:hover, .sl-venues li.on { background: #e4e6ff; }
+.sl-venues li b { color: var(--blue); white-space: nowrap; }
+.sl-venues li:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .sl-empty { padding: 28px 16px; text-align: center; color: var(--mut); font-size: 13px; }
 .sl-empty .sl-btn { margin-top: 10px; }
 .sl-map { height: 470px; background: #dfe3ef; border: 1px solid var(--line); z-index: 0; }
@@ -203,7 +211,7 @@ body { margin: 0; background: #130e52; }
   </div>
 
   <section class="sl-kpis" aria-label="المؤشرات">
-   <div class="sl-kpi big"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg></div><div class="n" id="kTotal">—</div><div class="l"><span data-ar>إجمالي المباريات المجدولة في البطولة</span><span data-en hidden>Total scheduled matches in the tournament</span></div><div class="s" id="kRange">—</div></div>
+   <div class="sl-kpi big"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg></div><div class="n" id="kTotal">—</div><div class="l"><span data-ar>إجمالي المباريات المجدولة في البطولة</span><span data-en hidden>Total scheduled matches in the tournament</span></div><div class="s" id="kRange">—</div><div class="s" id="kSplit">—</div></div>
    <div class="sl-kpi"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="1"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="12" cy="15" r="2"/></svg></div><div class="n" id="kToday">—</div><div class="l"><span data-ar>مباريات اليوم</span><span data-en hidden>Matches today</span></div><div class="s" id="kTodayS">—</div></div>
    <div class="sl-kpi"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><div class="n" id="kPlayed">—</div><div class="l"><span data-ar>أُقيمت حتى الآن</span><span data-en hidden>Played so far</span></div><div class="s" id="kPlayedS">—</div></div>
    <div class="sl-kpi"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="n" id="kUpcoming">—</div><div class="l"><span data-ar>المباريات القادمة</span><span data-en hidden>Upcoming matches</span></div><div class="s" id="kPost">—</div></div>
@@ -215,6 +223,7 @@ body { margin: 0; background: #130e52; }
    <p class="note"><span data-ar>عدد المباريات في كل يوم ضمن الفلاتر المختارة. اضغط على أي يوم لتحديده في الجدول أدناه.</span><span data-en hidden>Matches per day within the selected filters. Click a day to select it in the table below.</span></p>
    <div class="sl-legend"><span><i style="background:#4642ff"></i><span data-ar>يوم مباريات</span><span data-en hidden>Match day</span></span><span><i style="background:#56ffcc"></i><span data-ar>اليوم المحدد</span><span data-en hidden>Selected day</span></span><span><i style="background:#e0315f;height:3px"></i><span data-ar>تاريخ اليوم</span><span data-en hidden>Today</span></span></div>
    <div class="sl-daily" id="dailyChart"></div>
+   <p class="note" style="margin:8px 0 0"><span data-ar>الأوقات بتوقيت المملكة؛ مباريات رمضان التي تبدأ بعد منتصف الليل تظهر بتاريخ اليوم التالي.</span><span data-en hidden>Times are KSA time; Ramadan matches after midnight show under the next calendar date.</span></p>
   </div>
 
   <div class="sl-card" id="matrix">
@@ -242,8 +251,10 @@ body { margin: 0; background: #130e52; }
     </div>
     <div>
      <h4><span data-ar>خريطة الملاعب</span><span data-en hidden>Venue map</span></h4>
+     <div class="sl-noloc" id="dNoLoc" hidden></div>
      <div class="sl-map" id="dMap" dir="ltr"></div>
-     <div class="sl-maplg"><span><i style="background:#2517ff;border:2px solid #56ffcc"></i><span data-ar>ملعب عليه مباريات في اليوم المحدد (الرقم = عدد المباريات)</span><span data-en hidden>Venue with matches on the selected day (number = matches)</span></span><span><i style="background:#9aa0bf"></i><span data-ar>ملعب آخر للإدارة</span><span data-en hidden>Other department venue</span></span></div>
+     <div class="sl-maplg" id="dMapLg"><span><i style="background:#2517ff;border:2px solid #56ffcc"></i><span data-ar>ملعب عليه مباريات في اليوم المحدد (الرقم = عدد المباريات)</span><span data-en hidden>Venue with matches on the selected day (number = matches)</span></span><span><i style="background:#9aa0bf"></i><span data-ar>ملعب آخر للإدارة</span><span data-en hidden>Other department venue</span></span></div>
+     <div id="dVenuesWrap" hidden><h4 style="margin-top:14px"><span data-ar>ملاعب اليوم المحدد</span><span data-en hidden>Venues on the selected day</span></h4><ul class="sl-venues" id="dVenues"></ul></div>
     </div>
    </div>
   </section>
@@ -262,22 +273,20 @@ body { margin: 0; background: #130e52; }
   if (!D) { app.querySelector('.sl-wrap').textContent = 'تعذّر تحميل بيانات المباريات.'; return; }
 
   // ---------- data ----------
-  var F = {}; D.match_fields.forEach(function (k, i) { F[k] = i; });
-  var M = D.matches.map(function (r) {
-    return { date: r[F.date], time: r[F.time] || '', dept: r[F.dept], stadium: r[F.stadium], gender: r[F.gender], age: r[F.age], home: r[F.home], away: r[F.away], status: r[F.status] || 0 };
-  });
-  var DEPTS = D.departments, STADS = D.stadiums;
-  var DATES = Array.from(new Set(M.map(function (m) { return m.date; }))).sort();
+  var DEPTS = D.departments, DATES = D.dates, NDATES = DATES.length;
+  var CUBE = D.cube.map(function (r) { return { d: r[0], dept: r[1], g: r[2], a: r[3], s: r[4], n: r[5] }; });
+  var FIELDS = D.fields.map(function (f) { return { name: f[0], dept: f[1], mask: f[2], n: f[3], lat: f.length > 4 ? f[4] : null, lon: f.length > 5 ? f[5] : null }; });
   var REGIONS = Array.from(new Set(DEPTS.map(function (d) { return d.region; }))).sort(function (a, b) { return a.localeCompare(b, 'ar'); });
   var TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Riyadh' });
+  var TODAY_I = DATES.indexOf(TODAY);
 
   // ---------- i18n ----------
   var TRN = {"منطقة الرياض": "Riyadh Region", "محافظة الأفلاج": "Al-Aflaj", "محافظة الخرج": "Al-Kharj", "محافظة الدوادمي": "Al-Dawadmi", "محافظة الزلفي": "Al-Zulfi", "محافظة الغاط": "Al-Ghat", "محافظة القويعية": "Al-Quwaiiyah", "محافظة المجمعة": "Al-Majma'ah", "محافظتي حوطة بني تميم والحريق": "Hotat Bani Tamim & Al-Hariq", "محافظة شقراء": "Shaqra", "محافظة عفيف": "Afif", "محافظة وادي الدواسر": "Wadi Al-Dawasir", "منطقة مكة المكرمة": "Makkah Region", "محافظة جدة": "Jeddah", "محافظة الطائف": "Taif", "محافظة القنفذة": "Al-Qunfudhah", "محافظة الليث": "Al-Lith", "منطقة المدينة المنورة": "Madinah Region", "محافظة العلا": "AlUla", "محافظة المهد": "Mahd Al-Dhahab", "محافظة ينبع": "Yanbu", "منطقة القصيم": "Qassim Region", "محافظة البكيرية": "Al-Bukayriyah", "محافظة الرس": "Al-Rass", "محافظة المذنب": "Al-Mithnab", "محافظة عنيزة": "Unaizah", "المنطقة الشرقية": "Eastern Province", "محافظة الأحساء": "Al-Ahsa", "محافظة حفر الباطن": "Hafar Al-Batin", "منطقة عسير": "Asir Region", "محافظة النماص": "Al-Namas", "محافظة بيشة": "Bisha", "محافظة رجال ألمع": "Rijal Almaa", "محافظة سراة عبيدة": "Sarat Abidah", "محافظة ظهران الجنوب": "Dhahran Al-Janub", "محافظة محايل عسير": "Muhayil Asir", "منطقة تبوك": "Tabuk Region", "منطقة حائل": "Hail Region", "منطقة الحدود الشمالية": "Northern Borders", "منطقة جازان": "Jazan Region", "محافظة صبيا": "Sabya", "منطقة نجران": "Najran Region", "محافظة شرورة": "Sharurah", "منطقة الباحة": "Al-Baha Region", "محافظة المخواة": "Al-Makhwah", "منطقة الجوف": "Al-Jouf Region", "محافظة القريات": "Al-Qurayyat"};
   var TX = {
-    ar: { all: 'كل المناطق', boys: 'بنين', girls: 'بنات', status: ['مجدولة', 'أقيمت', 'مؤجلة', 'ملغاة'], wd: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], wds: ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
-      from: 'من', to: 'إلى', today: 'اليوم', matches: 'مباراة', of: 'من', deptsWith: 'إدارة لديها مباريات من أصل', postponed: 'مؤجلة', cancelled: 'ملغاة', played: 'من إجمالي المباريات', none: 'لا توجد مباريات لهذا اليوم', noday: 'لا توجد مباريات مجدولة في هذا اليوم ضمن الفلاتر المختارة.', next: 'الانتقال إلى أقرب يوم مباريات', dept: 'إدارة التعليم', total: 'الإجمالي', sum: 'إجمالي اليوم', time: 'الوقت', cat: 'الفئة', match: 'المباراة', venue: 'الملعب', st: 'الحالة', sched: 'جدول مباريات', region: 'المنطقة', notToday: 'لا مباريات اليوم', matchesOn: 'مباريات يوم', grass: 'ملعب عشبي', indoor: 'صالة', depts: 'إدارة' },
-    en: { all: 'All regions', boys: 'Boys', girls: 'Girls', status: ['Scheduled', 'Played', 'Postponed', 'Cancelled'], wd: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], wds: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-      from: 'From', to: 'to', today: 'Today', matches: 'matches', of: 'of', deptsWith: 'departments with matches out of', postponed: 'postponed', cancelled: 'cancelled', played: 'of all matches', none: 'No matches this day', noday: 'No matches scheduled on this day within the selected filters.', next: 'Go to the nearest match day', dept: 'Education department', total: 'Total', sum: 'Day total', time: 'Time', cat: 'Category', match: 'Match', venue: 'Venue', st: 'Status', sched: 'Match schedule —', region: 'Region', notToday: 'No matches today', matchesOn: 'Matches on', grass: 'Grass pitch', indoor: 'Indoor hall', depts: 'departments' }
+    ar: { all: 'كل المناطق', boys: 'بنين', girls: 'بنات', status: ['مجدولة', 'أقيمت', 'جارية', 'مخطط لها'], wd: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], wds: ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
+      from: 'من', to: 'إلى', today: 'اليوم', matches: 'مباراة', deptsWith: 'إدارة لديها مباريات من أصل', ongoing: 'جارية الآن', played: 'من إجمالي المباريات', none: 'لا توجد مباريات لهذا اليوم', noday: 'لا توجد مباريات في هذا اليوم ضمن الفلاتر المختارة.', next: 'الانتقال إلى أقرب يوم مباريات', dept: 'إدارة التعليم', total: 'الإجمالي', sum: 'إجمالي اليوم', time: 'الوقت', cat: 'الفئة', rnd: 'الدور', match: 'المباراة', venue: 'الملعب', st: 'الحالة', sched: 'جدول مباريات', region: 'المنطقة', matchesOn: 'مباريات يوم', tbd: 'يُحدَّد بعد دور المجموعات', groupKo: function (a, b) { return n(a) + ' في دور المجموعات · ' + n(b) + ' مخطط لها لأدوار خروج المغلوب'; }, loading: 'جارٍ تحميل جدول الإدارة…', failed: 'تعذّر تحميل جدول الإدارة. أعيدي المحاولة.', noLoc: 'مواقع الملاعب غير متوفرة في ملف الجدول بعد؛ تظهر الخريطة على نطاق الإدارة، وتظهر الملاعب عليها فور إضافة مواقعها.', venuesDay: 'ملاعب اليوم المحدد', noMatchesDept: 'لا توجد مباريات لهذه الإدارة في جدول المباريات الحالي.', venueN: function (c) { return n(c) + ' مباراة'; }, more: function (c) { return 'و' + n(c) + ' مباراة أخرى — استخدمي فلتر الجنس أو الفئة العمرية لتضييق القائمة'; } },
+    en: { all: 'All regions', boys: 'Boys', girls: 'Girls', status: ['Scheduled', 'Played', 'Ongoing', 'Planned'], wd: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], wds: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      from: 'From', to: 'to', today: 'Today', matches: 'matches', deptsWith: 'departments with matches out of', ongoing: 'ongoing now', played: 'of all matches', none: 'No matches this day', noday: 'No matches on this day within the selected filters.', next: 'Go to the nearest match day', dept: 'Education department', total: 'Total', sum: 'Day total', time: 'Time', cat: 'Category', rnd: 'Stage', match: 'Match', venue: 'Venue', st: 'Status', sched: 'Match schedule —', region: 'Region', matchesOn: 'Matches on', tbd: 'TBD after group stage', groupKo: function (a, b) { return n(a) + ' group-stage · ' + n(b) + ' planned knockout'; }, loading: 'Loading the department schedule…', failed: 'Could not load the department schedule. Please try again.', noLoc: 'Venue locations are not in the schedule file yet; the map shows the department area, and venues appear on it once their locations are added.', venuesDay: 'Venues on the selected day', noMatchesDept: 'This department has no matches in the current schedule.', venueN: function (c) { return n(c) + ' matches'; }, more: function (c) { return 'and ' + n(c) + ' more — use the gender or age filter to narrow the list'; } }
   };
   var S = { lang: 'ar', gender: '', age: '', region: '', day: null, dept: null, hl: null };
   var T = function () { return TX[S.lang]; };
@@ -290,25 +299,24 @@ body { margin: 0; background: #130e52; }
   var fullDate = function (s) { var p = s.split('-'); return T().wd[wdi(s)] + ' ' + (+p[2]) + '/' + (+p[1]) + '/' + p[0]; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var gName = function (g) { return g === 0 ? T().boys : T().girls; };
-  var stType = function (t) { return S.lang === 'en' ? (t === 'صالة' ? T().indoor : t === 'ملعب عشبي' ? T().grass : t) : t; };
 
-  // default selected day: today if it has matches, else the next match day, else the last one
   var pickDay = function () {
-    if (DATES.indexOf(TODAY) >= 0) return TODAY;
-    for (var i = 0; i < DATES.length; i++) if (DATES[i] >= TODAY) return DATES[i];
-    return DATES[DATES.length - 1] || TODAY;
+    if (TODAY_I >= 0) return TODAY_I;
+    for (var i = 0; i < NDATES; i++) if (DATES[i] >= TODAY) return i;
+    return NDATES - 1;
   };
   S.day = pickDay();
 
   // ---------- filtering ----------
-  var inScope = function (m) {
-    if (S.gender !== '' && m.gender !== +S.gender) return false;
-    if (S.age !== '' && m.age !== +S.age) return false;
-    if (S.region && DEPTS[m.dept].region !== S.region) return false;
-    return true;
+  var okG = function (g) { return S.gender === '' || g === +S.gender; };
+  var okA = function (a) { return S.age === '' || a === +S.age; };
+  var okD = function (d) { return !S.region || DEPTS[d].region === S.region; };
+  var FC = [];
+  var refilter = function () { FC = CUBE.filter(function (c) { return okG(c.g) && okA(c.a) && okD(c.dept); }); };
+  var maskOK = function (mask) {
+    for (var g = 0; g < 2; g++) for (var a = 0; a < 4; a++) if ((mask >> (g * 4 + a)) & 1 && okG(g) && okA(a)) return true;
+    return false;
   };
-  var FM = [];
-  var refilter = function () { FM = M.filter(inScope); };
 
   // ---------- controls ----------
   var regionSel = document.getElementById('regionSel');
@@ -320,31 +328,29 @@ body { margin: 0; background: #130e52; }
   regionSel.addEventListener('change', function () { S.region = regionSel.value; if (S.dept != null && S.region && DEPTS[S.dept].region !== S.region) S.dept = null; render(); });
   document.querySelectorAll('.sl-tabs[data-k]').forEach(function (g) {
     g.querySelectorAll('.sl-tab').forEach(function (b) {
-      b.addEventListener('click', function () { S[g.dataset.k] = b.dataset.v; if (g.dataset.k === 'lang') fillRegions(); render(); });
+      b.addEventListener('click', function () { S[g.dataset.k] = b.dataset.v; S.hl = null; if (g.dataset.k === 'lang') fillRegions(); render(); });
     });
   });
-  document.getElementById('resetBtn').addEventListener('click', function () { S.gender = ''; S.age = ''; S.region = ''; S.day = pickDay(); regionSel.value = ''; render(); });
+  document.getElementById('resetBtn').addEventListener('click', function () { S.gender = ''; S.age = ''; S.region = ''; S.day = pickDay(); S.hl = null; regionSel.value = ''; render(); });
 
   // ---------- KPIs ----------
   var setT = function (id, v) { document.getElementById(id).textContent = v; };
   var renderKPIs = function () {
     var t = T();
-    var total = FM.length, today = 0, played = 0, upcoming = 0, post = 0, canc = 0, st = new Set(), dp = new Set();
-    FM.forEach(function (m) {
-      if (m.date === TODAY) today++;
-      if (m.status === 1) played++; else if (m.status === 2) post++; else if (m.status === 3) canc++; else if (m.date >= TODAY) upcoming++;
-      st.add(m.stadium); dp.add(m.dept);
-    });
+    var total = 0, today = 0, st = [0, 0, 0, 0], dp = new Set();
+    FC.forEach(function (c) { total += c.n; st[c.s] += c.n; if (c.d === TODAY_I) today += c.n; dp.add(c.dept); });
+    var venues = FIELDS.filter(function (f) { return okD(f.dept) && maskOK(f.mask); }).length;
     var scopeDepts = DEPTS.filter(function (d) { return !S.region || d.region === S.region; }).length;
     setT('kTotal', n(total));
-    setT('kRange', DATES.length ? t.from + ' ' + fullDate(DATES[0]) + ' ' + t.to + ' ' + fullDate(DATES[DATES.length - 1]) : '—');
+    setT('kRange', NDATES ? t.from + ' ' + fullDate(DATES[0]) + ' ' + t.to + ' ' + fullDate(DATES[NDATES - 1]) : '—');
+    setT('kSplit', t.groupKo(total - st[3], st[3]));
     setT('kToday', n(today));
     setT('kTodayS', fullDate(TODAY));
-    setT('kPlayed', n(played));
-    setT('kPlayedS', total ? (Math.round(played / total * 1000) / 10) + '% ' + t.played : '—');
-    setT('kUpcoming', n(upcoming));
-    setT('kPost', n(post) + ' ' + t.postponed + ' · ' + n(canc) + ' ' + t.cancelled);
-    setT('kStad', n(st.size));
+    setT('kPlayed', n(st[1]));
+    setT('kPlayedS', total ? (Math.round(st[1] / total * 1000) / 10) + '% ' + t.played : '—');
+    setT('kUpcoming', n(st[0]));
+    setT('kPost', n(st[2]) + ' ' + t.ongoing);
+    setT('kStad', n(venues));
     setT('kDepts', n(dp.size) + ' ' + t.deptsWith + ' ' + n(scopeDepts));
     setT('asof', D.updated ? D.updated.split('-').join('/') : '—');
   };
@@ -352,115 +358,107 @@ body { margin: 0; background: #130e52; }
   // ---------- daily chart ----------
   var chart = document.getElementById('dailyChart');
   var renderDaily = function () {
-    var counts = {}; DATES.forEach(function (d) { counts[d] = 0; });
-    FM.forEach(function (m) { counts[m.date]++; });
-    var W = Math.max(300, chart.clientWidth), H = 230, top = 18, bottom = 40, side = 34;
-    var N = DATES.length, max = 0;
-    DATES.forEach(function (d) { if (counts[d] > max) max = counts[d]; });
-    var step = (W - side - 12) / Math.max(1, N), bw = Math.max(3, Math.min(28, step * 0.72));
+    var counts = new Array(NDATES).fill(0);
+    FC.forEach(function (c) { counts[c.d] += c.n; });
+    var W = Math.max(300, chart.clientWidth), H = 230, top = 18, bottom = 40, side = 44;
+    var max = 0; counts.forEach(function (v) { if (v > max) max = v; });
+    var step = (W - side - 12) / Math.max(1, NDATES), bw = Math.max(2, Math.min(28, step * 0.72));
     var rtl = S.lang === 'ar';
     var xc = function (i) { return rtl ? (W - side - (i + 0.5) * step) : (side + (i + 0.5) * step); };
     var ymax = max ? Math.ceil(max * 1.1) : 1;
     var y = function (v) { return top + (H - top - bottom) * (1 - v / ymax); };
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="المباريات اليومية">';
-    var ticks = 4;
-    for (var k = 0; k <= ticks; k++) {
-      var v = Math.round(ymax * k / ticks), yy = y(v);
+    for (var k = 0; k <= 4; k++) {
+      var v = Math.round(ymax * k / 4), yy = y(v);
       svg += '<line x1="' + (rtl ? 0 : side) + '" x2="' + (rtl ? W - side : W) + '" y1="' + yy + '" y2="' + yy + '" stroke="#d4d8e6"/>';
       svg += '<text x="' + (rtl ? W - side + 6 : side - 6) + '" y="' + (yy + 4) + '" text-anchor="' + (rtl ? 'start' : 'end') + '">' + n(v) + '</text>';
     }
     var lblEvery = Math.max(1, Math.ceil(46 / step));
-    DATES.forEach(function (d, i) {
-      var c = counts[d], x = xc(i), sel = d === S.day;
+    for (var i = 0; i < NDATES; i++) {
+      var c = counts[i], x = xc(i), sel = i === S.day;
       var h = Math.max(c ? 2 : 0, y(0) - y(c));
-      svg += '<rect class="bar" data-d="' + d + '" x="' + (x - bw / 2) + '" y="' + (y(0) - h) + '" width="' + bw + '" height="' + h + '" fill="' + (sel ? '#56ffcc' : '#4642ff') + '"' + (sel ? ' stroke="#211364" stroke-width="1"' : '') + '/>';
-      svg += '<rect class="bar" data-d="' + d + '" x="' + (x - step / 2) + '" y="' + top + '" width="' + step + '" height="' + (H - top - bottom + 4) + '" fill="transparent"/>';
-      if (i % lblEvery === 0 || sel) {
-        svg += '<text x="' + x + '" y="' + (H - bottom + 16) + '" text-anchor="middle"' + (sel ? ' style="fill:#211364;font-weight:800"' : '') + '>' + dm(d) + '</text>';
-      }
-    });
-    var ti = DATES.indexOf(TODAY);
-    if (ti >= 0) {
-      svg += '<line x1="' + xc(ti) + '" x2="' + xc(ti) + '" y1="' + (top - 6) + '" y2="' + y(0) + '" stroke="#e0315f" stroke-width="2" stroke-dasharray="4 3"/>';
-      svg += '<text x="' + xc(ti) + '" y="' + (H - 6) + '" text-anchor="middle" style="fill:#e0315f;font-weight:800">' + T().today + '</text>';
+      svg += '<rect x="' + (x - bw / 2) + '" y="' + (y(0) - h) + '" width="' + bw + '" height="' + h + '" fill="' + (sel ? '#56ffcc' : '#4642ff') + '"' + (sel ? ' stroke="#211364" stroke-width="1"' : '') + '/>';
+      svg += '<rect class="bar" data-i="' + i + '" x="' + (x - step / 2) + '" y="' + top + '" width="' + step + '" height="' + (H - top - bottom + 4) + '" fill="transparent"/>';
+      var near = Math.abs(i - S.day) < lblEvery || (TODAY_I >= 0 && Math.abs(i - TODAY_I) < lblEvery);
+      if ((i % lblEvery === 0 && !near) || sel) svg += '<text x="' + x + '" y="' + (H - bottom + 16) + '" text-anchor="middle"' + (sel ? ' style="fill:#211364;font-weight:800"' : '') + '>' + dm(DATES[i]) + '</text>';
+    }
+    if (TODAY_I >= 0) {
+      svg += '<line x1="' + xc(TODAY_I) + '" x2="' + xc(TODAY_I) + '" y1="' + (top - 6) + '" y2="' + y(0) + '" stroke="#e0315f" stroke-width="2" stroke-dasharray="4 3"/>';
+      svg += '<text x="' + xc(TODAY_I) + '" y="' + (H - 6) + '" text-anchor="middle" style="fill:#e0315f;font-weight:800">' + T().today + '</text>';
     }
     svg += '</svg><div class="sl-tip" hidden></div>';
     chart.innerHTML = svg;
     var tip = chart.querySelector('.sl-tip');
     chart.querySelectorAll('.bar').forEach(function (r) {
+      var i = +r.dataset.i;
       r.addEventListener('mousemove', function (ev) {
-        var d = r.dataset.d, box = chart.getBoundingClientRect();
-        tip.innerHTML = esc(fullDate(d)) + '<br><b>' + n(counts[d]) + '</b> ' + esc(T().matches);
+        var box = chart.getBoundingClientRect();
+        tip.innerHTML = esc(fullDate(DATES[i])) + '<br><b>' + n(counts[i]) + '</b> ' + esc(T().matches);
         tip.hidden = false;
         var x = ev.clientX - box.left + 12, yy = ev.clientY - box.top - 40;
         if (x + tip.offsetWidth > box.width) x = ev.clientX - box.left - tip.offsetWidth - 12;
         tip.style.left = Math.max(0, x) + 'px'; tip.style.top = Math.max(0, yy) + 'px';
       });
       r.addEventListener('mouseleave', function () { tip.hidden = true; });
-      r.addEventListener('click', function () { S.day = r.dataset.d; render(true); });
+      r.addEventListener('click', function () { S.day = i; S.hl = null; render(true); });
     });
   };
 
   // ---------- matrix ----------
   var mx = document.getElementById('mx'), mxWrap = document.getElementById('mxWrap');
-  var heat = function (v, max) {
-    if (!v) return '';
-    var a = 0.1 + 0.85 * Math.sqrt(v / max);
-    return 'background:rgba(37,23,255,' + a.toFixed(3) + ')';
-  };
   var renderMatrix = function (scroll) {
     var t = T();
-    var cell = {}, dTot = {}, rTot = {}, rDay = {}, dayTot = {};
-    FM.forEach(function (m) {
-      var k = m.dept + '|' + m.date; cell[k] = (cell[k] || 0) + 1;
-      dTot[m.dept] = (dTot[m.dept] || 0) + 1;
-      var r = DEPTS[m.dept].region; rTot[r] = (rTot[r] || 0) + 1;
-      var rk = r + '|' + m.date; rDay[rk] = (rDay[rk] || 0) + 1;
-      dayTot[m.date] = (dayTot[m.date] || 0) + 1;
+    var cell = {}, dTot = {}, rTot = {}, rDay = {}, dayTot = {}, all = 0;
+    FC.forEach(function (c) {
+      var k = c.dept + '|' + c.d; cell[k] = (cell[k] || 0) + c.n;
+      dTot[c.dept] = (dTot[c.dept] || 0) + c.n;
+      var r = DEPTS[c.dept].region; rTot[r] = (rTot[r] || 0) + c.n;
+      var rk = r + '|' + c.d; rDay[rk] = (rDay[rk] || 0) + c.n;
+      dayTot[c.d] = (dayTot[c.d] || 0) + c.n; all += c.n;
     });
     var max = 1; Object.keys(cell).forEach(function (k) { if (cell[k] > max) max = cell[k]; });
-    var h = '<thead><tr><th class="c-dept" scope="col">' + esc(t.dept) + '</th><th class="c-tot" scope="col">' + esc(t.total) + '</th>';
-    DATES.forEach(function (d) {
-      var cls = (d === TODAY ? 'today ' : '') + (d === S.day ? 'col-sel' : '');
-      h += '<th scope="col" class="' + cls + '" data-d="' + d + '" title="' + esc(fullDate(d)) + '"><span class="wd">' + esc(d === TODAY ? t.today : t.wds[wdi(d)]) + '</span>' + dm(d) + '</th>';
-    });
-    h += '</tr></thead><tbody>';
+    var h = ['<thead><tr><th class="c-dept" scope="col">' + esc(t.dept) + '</th><th class="c-tot" scope="col">' + esc(t.total) + '</th>'];
+    for (var i = 0; i < NDATES; i++) {
+      var d = DATES[i], cls = (i === TODAY_I ? 'today ' : '') + (i === S.day ? 'col-sel' : '');
+      h.push('<th scope="col" class="' + cls + '" data-i="' + i + '" title="' + esc(fullDate(d)) + '"><span class="wd">' + esc(i === TODAY_I ? t.today : t.wds[wdi(d)]) + '</span>' + dm(d) + '</th>');
+    }
+    h.push('</tr></thead><tbody>');
     REGIONS.forEach(function (r) {
       if (S.region && r !== S.region) return;
-      h += '<tr class="reg"><td class="c-dept">' + esc(tn(r)) + '</td><td class="c-tot">' + n(rTot[r] || 0) + '</td>';
-      DATES.forEach(function (d) { var v = rDay[r + '|' + d] || 0; h += '<td class="v' + (v ? '' : ' z') + (d === S.day ? ' col-sel' : '') + '">' + (v ? n(v) : '·') + '</td>'; });
-      h += '</tr>';
-      DEPTS.forEach(function (dp, i) {
+      h.push('<tr class="reg"><td class="c-dept">' + esc(tn(r)) + '</td><td class="c-tot">' + n(rTot[r] || 0) + '</td>');
+      for (var i = 0; i < NDATES; i++) { var v = rDay[r + '|' + i] || 0; h.push('<td class="v' + (v ? '' : ' z') + (i === S.day ? ' col-sel' : '') + '">' + (v ? n(v) : '·') + '</td>'); }
+      h.push('</tr>');
+      DEPTS.forEach(function (dp, di) {
         if (dp.region !== r) return;
-        h += '<tr class="dept' + (S.dept === i ? ' sel' : '') + '" data-i="' + i + '"><td class="c-dept clk" tabindex="0" title="' + esc(tn(dp.name)) + '">' + esc(tn(dp.name)) + '</td><td class="c-tot">' + n(dTot[i] || 0) + '</td>';
-        DATES.forEach(function (d) {
-          var v = cell[i + '|' + d] || 0, a = v ? 0.1 + 0.85 * Math.sqrt(v / max) : 0;
-          h += '<td class="v' + (v ? '' : ' z') + (a > 0.5 ? ' hi' : '') + (d === S.day ? ' col-sel' : '') + '" data-d="' + d + '" style="' + heat(v, max) + '">' + (v ? n(v) : '·') + '</td>';
-        });
-        h += '</tr>';
+        h.push('<tr class="dept' + (S.dept === di ? ' sel' : '') + '" data-i="' + di + '"><td class="c-dept clk" tabindex="0" title="' + esc(tn(dp.name)) + '">' + esc(tn(dp.name)) + '</td><td class="c-tot">' + n(dTot[di] || 0) + '</td>');
+        for (var i = 0; i < NDATES; i++) {
+          var v = cell[di + '|' + i] || 0, a = v ? 0.1 + 0.85 * Math.sqrt(v / max) : 0;
+          h.push('<td class="v' + (v ? '' : ' z') + (a > 0.5 ? ' hi' : '') + (i === S.day ? ' col-sel' : '') + '" data-i="' + i + '"' + (v ? ' style="background:rgba(37,23,255,' + a.toFixed(3) + ')"' : '') + '>' + (v ? n(v) : '·') + '</td>');
+        }
+        h.push('</tr>');
       });
     });
-    h += '</tbody><tfoot><tr><td class="c-dept">' + esc(t.sum) + '</td><td class="c-tot">' + n(FM.length) + '</td>';
-    DATES.forEach(function (d) { h += '<td' + (d === S.day ? ' class="col-sel"' : '') + '>' + n(dayTot[d] || 0) + '</td>'; });
-    h += '</tr></tfoot>';
-    mx.innerHTML = h;
+    h.push('</tbody><tfoot><tr><td class="c-dept">' + esc(t.sum) + '</td><td class="c-tot">' + n(all) + '</td>');
+    for (var j = 0; j < NDATES; j++) h.push('<td' + (j === S.day ? ' class="col-sel"' : '') + '>' + n(dayTot[j] || 0) + '</td>');
+    h.push('</tr></tfoot>');
+    mx.innerHTML = h.join('');
     if (scroll) scrollToDay();
   };
   var scrollToDay = function () {
-    var th = mx.querySelector('thead th[data-d="' + S.day + '"]');
+    var th = mx.querySelector('thead th[data-i="' + S.day + '"]');
     if (!th) return;
     var wr = mxWrap.getBoundingClientRect(), r = th.getBoundingClientRect();
-    var sticky = (mx.querySelector('thead .c-dept') || {}).offsetWidth + (mx.querySelector('thead .c-tot') || {}).offsetWidth || 260; // dept + total columns
+    var sticky = (mx.querySelector('thead .c-dept').offsetWidth + mx.querySelector('thead .c-tot').offsetWidth) || 260;
     var visCenter = S.lang === 'ar' ? (wr.left + (wr.width - sticky) / 2) : (wr.left + sticky + (wr.width - sticky) / 2);
     mxWrap.scrollLeft += (r.left + r.width / 2) - visCenter;
   };
   mx.addEventListener('click', function (ev) {
-    var th = ev.target.closest('thead th[data-d]');
-    if (th) { S.day = th.dataset.d; render(false); return; }
+    var th = ev.target.closest('thead th[data-i]');
+    if (th) { S.day = +th.dataset.i; S.hl = null; render(false); return; }
     var tr = ev.target.closest('tr.dept');
     if (!tr) return;
-    var td = ev.target.closest('td[data-d]');
-    if (td) S.day = td.dataset.d;
+    var td = ev.target.closest('td[data-i]');
+    if (td) S.day = +td.dataset.i;
     openDept(+tr.dataset.i);
   });
   mx.addEventListener('keydown', function (ev) {
@@ -469,7 +467,15 @@ body { margin: 0; background: #130e52; }
     ev.preventDefault(); openDept(+tr.dataset.i);
   });
 
-  // ---------- department panel ----------
+  // ---------- department detail (loaded on demand) ----------
+  var CACHE = {}, LOADING = {};
+  var loadDept = function (i) {
+    if (CACHE[i] || LOADING[i]) return;
+    LOADING[i] = fetch('data/d' + i + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { CACHE[i] = j; }).catch(function () { CACHE[i] = { failed: true }; })
+      .then(function () { LOADING[i] = null; if (S.dept === i) renderDept(); });
+  };
+
   var panel = document.getElementById('dept');
   var map = null, layer = null, markers = {};
   var openDept = function (i) {
@@ -482,79 +488,109 @@ body { margin: 0; background: #130e52; }
     S.dept = null; try { history.replaceState(null, '', location.pathname); } catch (e) {} render(false);
     document.getElementById('matrix').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+
   var renderDept = function () {
     if (S.dept == null) { panel.hidden = true; return; }
     panel.hidden = false;
-    var t = T(), dp = DEPTS[S.dept];
-    var dm_ = FM.filter(function (m) { return m.dept === S.dept; });
-    var day = dm_.filter(function (m) { return m.date === S.day; }).sort(function (a, b) { return a.time.localeCompare(b.time) || a.stadium - b.stadium; });
-    var dStads = STADS.map(function (s, i) { return i; }).filter(function (i) { return STADS[i].dept === S.dept; });
+    var t = T(), di = S.dept, dp = DEPTS[di];
     setT('dName', tn(dp.name));
     setT('dReg', t.region + ': ' + tn(dp.region));
-    setT('dTotal', n(dm_.length));
-    setT('dDay', n(day.length));
-    setT('dStad', n(dStads.length));
-    // day strip
-    var cnt = {}; dm_.forEach(function (m) { cnt[m.date] = (cnt[m.date] || 0) + 1; });
+    // header stats from the summary, so they show before the detail loads
+    var tot = 0, onDay = 0, cnt = {};
+    FC.forEach(function (c) { if (c.dept === di) { tot += c.n; cnt[c.d] = (cnt[c.d] || 0) + c.n; if (c.d === S.day) onDay += c.n; } });
+    var dFields = []; FIELDS.forEach(function (f, k) { if (f.dept === di && maskOK(f.mask)) dFields.push(k); });
+    setT('dTotal', n(tot)); setT('dDay', n(onDay)); setT('dStad', n(dFields.length));
+    // day strip: the department's match days (and the selected day)
     var strip = document.getElementById('dDays');
-    strip.innerHTML = DATES.map(function (d) {
-      var c = cnt[d] || 0;
-      return '<button role="tab" aria-selected="' + (d === S.day) + '" class="sl-day' + (d === S.day ? ' on' : '') + (d === TODAY ? ' today' : '') + (c ? '' : ' empty') + '" data-d="' + d + '"><span class="wd">' + esc(d === TODAY ? t.today : t.wds[wdi(d)]) + '</span>' + dm(d) + '<br><span class="c">' + n(c) + '</span></button>';
+    var idx = []; for (var i = 0; i < NDATES; i++) if (cnt[i] || i === S.day) idx.push(i);
+    strip.innerHTML = idx.map(function (i) {
+      var c = cnt[i] || 0, d = DATES[i];
+      return '<button role="tab" aria-selected="' + (i === S.day) + '" class="sl-day' + (i === S.day ? ' on' : '') + (i === TODAY_I ? ' today' : '') + (c ? '' : ' empty') + '" data-i="' + i + '"><span class="wd">' + esc(i === TODAY_I ? t.today : t.wds[wdi(d)]) + '</span>' + dm(d) + '<br><span class="c">' + n(c) + '</span></button>';
     }).join('');
-    strip.querySelectorAll('.sl-day').forEach(function (b) { b.addEventListener('click', function () { S.day = b.dataset.d; S.hl = null; render(true); }); });
+    strip.querySelectorAll('.sl-day').forEach(function (b) { b.addEventListener('click', function () { S.day = +b.dataset.i; S.hl = null; render(true); }); });
     var on = strip.querySelector('.sl-day.on');
     if (on) { var sr = strip.getBoundingClientRect(), br = on.getBoundingClientRect(); strip.scrollLeft += (br.left + br.width / 2) - (sr.left + sr.width / 2); }
-    // schedule table
-    setT('dSchedTitle', t.sched + ' ' + fullDate(S.day));
+
+    setT('dSchedTitle', t.sched + ' ' + fullDate(DATES[S.day]));
     var wrap = document.getElementById('dSchedWrap');
+    var det = CACHE[di];
+    if (!det) { wrap.innerHTML = '<div class="sl-empty">' + esc(t.loading) + '</div>'; loadDept(di); renderMap(dFields, {}); renderVenueList({}); return; }
+    if (det.failed) { wrap.innerHTML = '<div class="sl-empty">' + esc(t.failed) + '</div>'; delete CACHE[di]; renderMap(dFields, {}); renderVenueList({}); return; }
+
+    var day = det.matches.filter(function (m) { return m[0] === S.day && okG(m[3]) && okA(m[4]); });
+    var byF = {}; day.forEach(function (m) { (byF[m[2]] = byF[m[2]] || []).push(m); });
     if (!day.length) {
-      var next = null; for (var k = 0; k < DATES.length; k++) if (cnt[DATES[k]] && DATES[k] >= S.day) { next = DATES[k]; break; }
-      if (!next) for (var j = DATES.length - 1; j >= 0; j--) if (cnt[DATES[j]]) { next = DATES[j]; break; }
-      wrap.innerHTML = '<div class="sl-empty">' + esc(t.noday) + (next ? '<br><button class="sl-btn" data-d="' + next + '">' + esc(t.next) + ' (' + esc(fullDate(next)) + ')</button>' : '') + '</div>';
-      var nb = wrap.querySelector('.sl-btn'); if (nb) nb.addEventListener('click', function () { S.day = nb.dataset.d; render(true); });
+      var next = null;
+      if (tot) { for (var k = S.day; k < NDATES; k++) if (cnt[k]) { next = k; break; } if (next == null) for (var j = NDATES - 1; j >= 0; j--) if (cnt[j]) { next = j; break; } }
+      wrap.innerHTML = '<div class="sl-empty">' + esc(tot ? t.noday : t.noMatchesDept) + (next != null ? '<br><button class="sl-btn" data-i="' + next + '">' + esc(t.next) + ' (' + esc(fullDate(DATES[next])) + ')</button>' : '') + '</div>';
+      var nb = wrap.querySelector('.sl-btn'); if (nb) nb.addEventListener('click', function () { S.day = +nb.dataset.i; render(true); });
     } else {
-      var rows = day.map(function (m, idx) {
-        var s = STADS[m.stadium] || { name: '—' };
-        return '<tr data-s="' + m.stadium + '"' + (S.hl === m.stadium ? ' class="on"' : '') + '><td>' + esc(m.time || '—') + '</td><td><span class="cat ' + (m.gender === 0 ? 'b' : 'g') + '">' + esc(gName(m.gender)) + ' ' + esc(D.ages[m.age]) + '</span></td><td class="vs">' + esc(m.home) + '<i>×</i>' + esc(m.away) + '</td><td>' + esc(s.name) + '</td><td><span class="sl-pill s' + m.status + '">' + esc(t.status[m.status]) + '</span></td></tr>';
+      var LIMIT = 400, shown = day.slice(0, LIMIT);
+      var rows = shown.map(function (m) {
+        var f = FIELDS[m[2]] || { name: '—' }, home = det.teams[m[5]] || t.tbd, away = det.teams[m[6]] || t.tbd, rd = det.rounds[m[8]] || ['', ''];
+        return '<tr data-f="' + m[2] + '"' + (S.hl === m[2] ? ' class="on"' : '') + '><td>' + esc(m[1] || '—') + '</td><td><span class="cat ' + (m[3] === 0 ? 'b' : 'g') + '">' + esc(gName(m[3])) + ' ' + esc(D.ages[m[4]]) + '</span></td><td class="rd">' + esc(rd[S.lang === 'en' ? 1 : 0]) + '</td><td class="vs">' + esc(home) + '<i>×</i>' + esc(away) + '</td><td class="fl">' + esc(f.name) + '</td><td><span class="sl-pill s' + m[7] + '">' + esc(t.status[m[7]]) + '</span></td></tr>';
       }).join('');
-      wrap.innerHTML = '<table class="sl-sched"><thead><tr><th>' + esc(t.time) + '</th><th>' + esc(t.cat) + '</th><th>' + esc(t.match) + '</th><th>' + esc(t.venue) + '</th><th>' + esc(t.st) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      wrap.innerHTML = '<table class="sl-sched"><thead><tr><th>' + esc(t.time) + '</th><th>' + esc(t.cat) + '</th><th>' + esc(t.rnd) + '</th><th>' + esc(t.match) + '</th><th>' + esc(t.venue) + '</th><th>' + esc(t.st) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        (day.length > LIMIT ? '<div class="sl-empty">' + esc(t.more(day.length - LIMIT)) + '</div>' : '');
       wrap.querySelectorAll('tbody tr').forEach(function (tr) {
-        tr.addEventListener('click', function () { S.hl = +tr.dataset.s; renderDept(); var mk = markers[S.hl]; if (mk) { map.panTo(mk.getLatLng()); mk.openPopup(); } });
+        tr.addEventListener('click', function () { focusField(+tr.dataset.f); });
       });
     }
-    renderMap(dStads, day);
+    renderMap(dFields, byF);
+    renderVenueList(byF);
   };
-  var renderMap = function (dStads, day) {
-    var el = document.getElementById('dMap');
+
+  var focusField = function (k) {
+    S.hl = k;
+    document.querySelectorAll('#dSchedWrap tbody tr').forEach(function (tr) { tr.classList.toggle('on', +tr.dataset.f === k); });
+    document.querySelectorAll('#dVenues li').forEach(function (li) { li.classList.toggle('on', +li.dataset.f === k); });
+    var mk = markers[k]; if (mk && map) { map.panTo(mk.getLatLng()); mk.openPopup(); }
+  };
+
+  var renderVenueList = function (byF) {
+    var ul = document.getElementById('dVenues'), t = T();
+    var ks = Object.keys(byF).map(Number).sort(function (a, b) { return byF[b].length - byF[a].length || FIELDS[a].name.localeCompare(FIELDS[b].name, 'ar'); });
+    document.getElementById('dVenuesWrap').hidden = !ks.length;
+    ul.innerHTML = ks.map(function (k) { return '<li data-f="' + k + '"' + (S.hl === k ? ' class="on"' : '') + ' tabindex="0"><span>' + esc(FIELDS[k].name) + '</span><b>' + esc(t.venueN(byF[k].length)) + '</b></li>'; }).join('');
+    ul.querySelectorAll('li').forEach(function (li) {
+      var go = function () {
+        focusField(+li.dataset.f);
+        var row = document.querySelector('#dSchedWrap tbody tr.on');
+        if (row) { var w = document.getElementById('dSchedWrap'); w.scrollTop = row.offsetTop - 40; }
+      };
+      li.addEventListener('click', go);
+      li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+    });
+  };
+
+  var renderMap = function (dFields, byF) {
+    var el = document.getElementById('dMap'), t = T();
     if (!window.L) { el.innerHTML = '<div class="sl-empty">—</div>'; return; }
     if (!map) {
-      map = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+      map = L.map(el, { scrollWheelZoom: false });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
       layer = L.layerGroup().addTo(map);
     }
     map.invalidateSize();
     layer.clearLayers(); markers = {};
-    var byS = {}; day.forEach(function (m) { (byS[m.stadium] = byS[m.stadium] || []).push(m); });
     var pts = [];
-    var t = T();
-    dStads.forEach(function (si) {
-      var s = STADS[si]; if (s.lat == null || s.lon == null) return;
-      var list = byS[si] || [], c = list.length, hl = S.hl === si;
+    dFields.forEach(function (k) {
+      var f = FIELDS[k]; if (f.lat == null || f.lon == null) return;
+      var list = byF[k] || [], c = list.length, hl = S.hl === k;
       var size = c ? Math.min(40, 24 + Math.sqrt(c) * 4) : 14;
       var icon = L.divIcon({ className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2],
         html: '<div class="sl-mk ' + (c ? (hl ? 'on hl' : 'on') : 'off') + '" style="width:' + size + 'px;height:' + size + 'px">' + (c ? c : '') + '</div>' });
-      var pop = '<div class="sl-pop"><b>' + esc(s.name) + '</b><div class="t">' + esc(stType(s.type || '')) + ' · ' + esc(tn(DEPTS[s.dept].name)) + '</div>' +
-        (c ? '<div class="t">' + esc(t.matchesOn) + ' ' + esc(fullDate(S.day)) + ': <b>' + n(c) + '</b></div><ul>' + list.map(function (m) { return '<li>' + esc(m.time) + ' — ' + esc(gName(m.gender)) + ' ' + esc(D.ages[m.age]) + ': ' + esc(m.home) + ' × ' + esc(m.away) + '</li>'; }).join('') + '</ul>' : '<div class="t">' + esc(t.none) + '</div>') + '</div>';
-      var mk = L.marker([s.lat, s.lon], { icon: icon, zIndexOffset: c ? 500 + c : 0, title: s.name, keyboard: true }).bindPopup(pop, { maxWidth: 280 });
-      mk.on('click', function () { S.hl = si; highlightRows(); });
-      mk.addTo(layer); markers[si] = mk; pts.push([s.lat, s.lon]);
+      var pop = '<div class="sl-pop"><b>' + esc(f.name) + '</b><div class="t">' + esc(tn(DEPTS[f.dept].name)) + '</div>' +
+        (c ? '<div class="t">' + esc(t.matchesOn) + ' ' + esc(fullDate(DATES[S.day])) + ': <b>' + n(c) + '</b></div><ul>' + list.slice(0, 30).map(function (m) { var det = CACHE[S.dept]; return '<li>' + esc(m[1]) + ' — ' + esc(gName(m[3])) + ' ' + esc(D.ages[m[4]]) + ': ' + esc(det.teams[m[5]] || t.tbd) + ' × ' + esc(det.teams[m[6]] || t.tbd) + '</li>'; }).join('') + '</ul>' : '<div class="t">' + esc(t.none) + '</div>') + '</div>';
+      var mk = L.marker([f.lat, f.lon], { icon: icon, zIndexOffset: c ? 500 + c : 0, title: f.name, keyboard: true }).bindPopup(pop, { maxWidth: 300 });
+      mk.on('click', function () { focusField(k); });
+      mk.addTo(layer); markers[k] = mk; pts.push([f.lat, f.lon]);
     });
+    document.getElementById('dNoLoc').hidden = pts.length > 0; document.getElementById('dMapLg').hidden = !pts.length;
+    setT('dNoLoc', t.noLoc);
     if (pts.length) map.fitBounds(pts, { padding: [36, 36], maxZoom: 13 });
     else { var dp = DEPTS[S.dept]; map.setView([dp.lat, dp.lon], 10); }
     if (S.hl != null && markers[S.hl]) markers[S.hl].openPopup();
-  };
-  var highlightRows = function () {
-    document.querySelectorAll('#dSchedWrap tbody tr').forEach(function (tr) { tr.classList.toggle('on', +tr.dataset.s === S.hl); });
   };
 
   // ---------- language + render ----------
@@ -570,7 +606,7 @@ body { margin: 0; background: #130e52; }
       g.querySelectorAll('.sl-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.v === cur); });
     });
     document.getElementById('sampleNote').hidden = !D.sample;
-      };
+  };
   var render = function (scroll) {
     applyLang();
     refilter();
