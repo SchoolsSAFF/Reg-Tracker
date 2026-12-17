@@ -20,7 +20,15 @@ DEPTS = json.load(open(os.path.join(HERE, 'departments.json'), encoding='utf-8')
 DIDX = {d['name']: i for i, d in enumerate(DEPTS)}
 AGES = ['U9', 'U12', 'U13', 'U15']
 GENDER = {'Male': 0, 'Female': 1}
-STATUS = {'Upcoming': 0, 'Completed': 1, 'Ongoing': 2, 'Planned (not created yet)': 3}
+# Match status on the site comes from the approved results (tools/results_store.json), not from LIVE:
+# 0 no result yet (the page shows «لم تُرصد» once the date has passed), 1 played, 3 knockout not created yet,
+# 4 withdrawal (one or both teams), 5 postponed, 6 cancelled.
+STORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results_store.json')
+LOCS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'field_locations.json')
+
+
+def status_from_result(code):
+    return {0: 1, 'H': 4, 'A': 4, 2: 4, 4: 5, 5: 6}.get(code, 0)
 BIDI = re.compile('[‎‏‪-‮⁦-⁩]')
 
 
@@ -99,6 +107,8 @@ def main(src, locs_path=None):
     m = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(src))
     updated = m[1] if m else dt.date.today().isoformat()
     locs, issues = load_locations(locs_path)
+    locs_by_name = json.load(open(LOCS_JSON, encoding='utf-8')) if os.path.exists(LOCS_JSON) else {}
+    store = json.load(open(STORE, encoding='utf-8')) if os.path.exists(STORE) else {}
     fields, fkey = [], {}
     rows = []
     unknown = collections.Counter()
@@ -120,13 +130,17 @@ def main(src, locs_path=None):
             if fid not in fkey:
                 fkey[fid] = len(fields)
                 fields.append({'id': fid, 'name': clean(r[c['Field Name']]) or '—', 'dept': di, 'mask': 0, 'n': 0,
-                               'll': locs.get(fid)})
+                               'll': locs.get(fid) or locs_by_name.get(dept + '|' + clean(r[c['Field Name']]).strip("'’` "))})
             f = fields[fkey[fid]]
             g = GENDER[clean(r[c['Gender']])]
             a = AGES.index(clean(r[c['Age Group']]).upper())
             f['mask'] |= 1 << (g * 4 + a)
             f['n'] += 1
-            st = STATUS.get(clean(r[c['Status']]), 0)
+            mid = clean(r[c['Match ID']])
+            if clean(r[c['Stage']]) != 'Grouping' and not mid:
+                st = 3
+            else:
+                st = status_from_result(store[mid][0]) if mid in store else 0
             rows.append((str(r[c['Game Date']])[:10], clean(r[c['Game Time (KSA)']])[:5], di, fkey[fid], g, a,
                          team(r[c['Team A']]), team(r[c['Team B']]), st,
                          round_label(clean(r[c['Stage']]), clean(r[c['Group']]), r[c['Round']])))

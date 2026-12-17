@@ -217,3 +217,4 @@ body { background: #F4F5F8; }
 
 /* bar values stay on one line */
 .sl .sl-bar .val { width: auto; min-width: 110px; white-space: nowrap; }
+.sl .sl-pill.s4, .sl .sl-pill.s5, .sl .sl-pill.s6 { background: var(--neutral-bg); color: var(--text-2); } /* withdrawal / postponed / cancelled */

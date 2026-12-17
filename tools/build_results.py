@@ -67,7 +67,14 @@ def load_results(paths):
 def main(args):
     src = args[0]
     sample = '--sample' in args
-    res, issues = ({}, []) if sample else load_results([a for a in args[1:] if not a.startswith('--')])
+    store_path = os.path.join(HERE, 'results_store.json')
+    if sample:
+        res, issues = {}, []
+    else:
+        res = {k: tuple(v) for k, v in json.load(open(store_path, encoding='utf-8')).items()} if os.path.exists(store_path) else {}
+        new, issues = load_results([a for a in args[1:] if not a.startswith('--')])
+        res.update(new)  # later files override earlier results for the same Match ID
+        json.dump(res, open(store_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     rnd = random.Random(2026)
     wb = load_workbook(src, read_only=True, data_only=True)
     m = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(src))
