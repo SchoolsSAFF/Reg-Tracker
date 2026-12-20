@@ -181,7 +181,18 @@ body { margin: 0; background: #130e52; }
 .sl-maplg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--mut); margin-top: 8px; }
 .sl-maplg i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 5px; vertical-align: middle; }
 .sl-kmap-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: stretch; }
-.sl-kmap { height: 540px; background: #EEF0F4; border: 1px solid var(--line); border-radius: 8px; z-index: 0; }
+.sl-kmap-box { position: relative; }
+.sl-kmap { height: 600px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; z-index: 0; }
+.sl-kmap .leaflet-container, .sl-kmap.leaflet-container { background: #FFFFFF; font-family: inherit; }
+.sl-kmap .ksa-outline { filter: drop-shadow(0 8px 14px rgba(16, 16, 191, .16)); }
+.sl-kmap .ksa-reg { cursor: pointer; transition: fill-opacity .2s; }
+.sl-kreset { position: absolute; top: 12px; inset-inline-start: 12px; z-index: 500; }
+.sl-klab { background: none; border: 0; pointer-events: none; }
+.sl-klab div { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; line-height: 1.15; color: #1B1E1D; text-shadow: 0 0 3px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
+.sl-klab div.dk { color: #FFFFFF; text-shadow: 0 1px 2px rgba(10, 10, 80, .45); }
+.sl-klab div.fd { opacity: .45; }
+.sl-klab b { display: block; font-size: 14px; font-weight: 700; }
+.sl-klab span { display: block; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sl-kmap .leaflet-tooltip.sl-ktip { font-family: inherit; font-size: 12.5px; color: var(--tx); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 14px rgba(27,30,29,.10); padding: 8px 10px; }
 .sl-ktip .h { font-weight: 700; font-size: 13px; color: var(--tx); }
 .sl-ktip .r { color: var(--mut); font-size: 11.5px; margin-bottom: 4px; }
@@ -192,26 +203,26 @@ body { margin: 0; background: #130e52; }
 .sl-kside { display: flex; flex-direction: column; min-width: 0; }
 .sl-ksum { font-size: 12.5px; color: var(--mut); margin-bottom: 8px; line-height: 1.6; }
 .sl-ksum b { color: var(--tx); font-size: 20px; display: block; font-variant-numeric: tabular-nums; }
-.sl-krank { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: auto; flex: 1; max-height: 440px; background: #fff; }
+.sl-khd { font-size: 11.5px; color: var(--mut); margin: 0 0 6px; }
+.sl-krank { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: auto; flex: 1; max-height: 500px; background: #fff; }
 .sl-krank li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 10px; border-bottom: 1px solid #EEF0F4; font-size: 12.5px; cursor: pointer; }
 .sl-krank li:last-child { border-bottom: 0; }
 .sl-krank li:hover, .sl-krank li.on { background: var(--primary-tint, #ECEDFC); }
 .sl-krank li:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .sl-krank .i { color: var(--mut); font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
 .sl-krank .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-krank .nm small { color: var(--mut); font-size: 11px; margin-inline-start: 4px; }
 .sl-krank .bar { display: block; height: 3px; background: #ECEDFC; border-radius: 2px; margin-top: 4px; }
 .sl-krank .bar i { display: block; height: 3px; background: #6E70DE; border-radius: 2px; }
 .sl-krank b { font-variant-numeric: tabular-nums; color: var(--tx); }
 .sl-krank li.zero b { color: var(--mut); font-weight: 400; }
 .sl-kmetric { margin-bottom: 12px; }
-.sl-klg { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 11.5px; color: var(--mut); margin-top: 8px; }
-.sl-klg .sz { display: inline-flex; align-items: flex-end; gap: 6px; }
-.sl-klg .sz span { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
-.sl-klg .sz i { display: block; border-radius: 50%; background: rgba(16,16,191,.55); border: 1.5px solid #fff; box-shadow: 0 0 0 1px #C9CBF0; }
-.sl-klg .ramp { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(to left, #1010BF, #B9BBF3); vertical-align: middle; margin-inline: 6px; }
-.sl.en .sl-klg .ramp { background: linear-gradient(to right, #B9BBF3, #1010BF); }
-.sl-klg .no { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed #9AA0AF; vertical-align: middle; margin-inline-end: 5px; }
-@media (max-width: 900px) { .sl-kmap-grid { grid-template-columns: minmax(0, 1fr); } .sl-kmap { height: 420px; } .sl-krank { max-height: 320px; } }
+.sl-klg { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 11.5px; color: var(--mut); margin-top: 10px; }
+.sl-klg .steps { display: inline-flex; gap: 3px; margin-inline: 8px; vertical-align: middle; }
+.sl-klg .steps i { display: inline-block; width: 22px; height: 9px; border-radius: 2px; }
+.sl-klg .no { display: inline-block; width: 14px; height: 9px; border-radius: 2px; background: #F1F2F5; border: 1px solid #DADDE4; vertical-align: middle; margin-inline-end: 5px; }
+.sl-klg .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #1010BF; vertical-align: middle; margin-inline-end: 5px; }
+@media (max-width: 900px) { .sl-kmap-grid { grid-template-columns: minmax(0, 1fr); } .sl-kmap { height: 360px; } .sl-krank { max-height: 320px; } .sl-klab b { display: none; } .sl-klab span { font-size: 10.5px; } .sl-kreset { top: 8px; padding: 6px 10px; font-size: 12px; } }
 .sl-foot { color: #8e93c4; font-size: 11.5px; text-align: center; margin-top: 10px; }
 @media (prefers-reduced-motion: no-preference) { .sl-dept { animation: slIn .35s ease-out; } @keyframes slIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } } }
 </style>
@@ -297,19 +308,21 @@ body { margin: 0; background: #130e52; }
 
   <div class="sl-card" id="kmapCard">
    <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span data-ar>خريطة المباريات على مستوى المملكة</span><span data-en hidden>Matches across the Kingdom</span></h3>
-   <p class="note"><span data-ar>كل دائرة = إدارة تعليم؛ حجمها ولونها حسب عدد المباريات ضمن الفلاتر المختارة. مرّري المؤشر على الدائرة للتفاصيل، واضغطي عليها لفتح جدول الإدارة وخريطة ملاعبها.</span><span data-en hidden>Each circle is an education department, sized and shaded by its number of matches within the selected filters. Hover for details; click to open the department's schedule and venue map.</span></p>
+   <p class="note"><span data-ar>لون كل منطقة حسب عدد مبارياتها ضمن فلتري الجنس والفئة العمرية. اضغطي على أي منطقة لعرض إدارات التعليم فيها، ثم على الإدارة لفتح جدولها وخريطة ملاعبها.</span><span data-en hidden>Each region is shaded by its number of matches within the gender and age filters. Click a region to see its education departments, then a department to open its schedule and venue map.</span></p>
    <div class="sl-tabs sl-kmetric" id="kMetric" role="tablist">
     <button class="sl-tab on" data-m="all"><span data-ar>إجمالي المباريات</span><span data-en hidden>All matches</span></button>
     <button class="sl-tab" data-m="played"><span data-ar>المباريات الملعوبة</span><span data-en hidden>Matches played</span></button>
     <button class="sl-tab" data-m="day"><span data-ar>اليوم المحدد</span><span data-en hidden>Selected day</span></button>
    </div>
    <div class="sl-kmap-grid">
-    <div>
+    <div class="sl-kmap-box">
      <div class="sl-kmap" id="kMap" dir="ltr" aria-label="خريطة المملكة"></div>
+     <button class="sl-btn sl-kreset" id="kReset" hidden><span data-ar>عرض المملكة كاملة</span><span data-en hidden>Show the whole Kingdom</span></button>
      <div class="sl-klg" id="kLg"></div>
     </div>
     <div class="sl-kside">
      <div class="sl-ksum" id="kSum">—</div>
+     <div class="sl-khd" id="kHd"></div>
      <ul class="sl-krank" id="kRank"></ul>
     </div>
    </div>
@@ -321,6 +334,7 @@ body { margin: 0; background: #130e52; }
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>
+<script src="ksa_geo.js"></script>
 <script>
 (function () {
   'use strict';
@@ -652,90 +666,160 @@ body { margin: 0; background: #130e52; }
     if (S.hl != null && markers[S.hl]) markers[S.hl].openPopup();
   };
 
-  // ---------- Kingdom map ----------
-  var KM = { metric: 'all', map: null, layer: null, key: '' };
-  var KM_RAMP = ['#B9BBF3', '#1010BF'];
-  var mix = function (a, b, t) {
-    var pa = [1, 3, 5].map(function (i) { return parseInt(a.substr(i, 2), 16); }), pb = [1, 3, 5].map(function (i) { return parseInt(b.substr(i, 2), 16); });
-    return '#' + pa.map(function (v, i) { return ('0' + Math.round(v + (pb[i] - v) * t).toString(16)).slice(-2); }).join('');
+  // ---------- Kingdom map (regions) ----------
+  var REG_META = {
+    'SA-01': { r: 'منطقة الرياض', s: 'الرياض', e: 'Riyadh', p: [23.06, 45.57] },
+    'SA-02': { r: 'منطقة مكة المكرمة', s: 'مكة المكرمة', e: 'Makkah', p: [21.85, 41.49] },
+    'SA-03': { r: 'منطقة المدينة المنورة', s: 'المدينة المنورة', e: 'Madinah', p: [24.69, 39.26] },
+    'SA-04': { r: 'المنطقة الشرقية', s: 'الشرقية', e: 'Eastern', p: [22.3, 50.2] },
+    'SA-05': { r: 'منطقة القصيم', s: 'القصيم', e: 'Qassim', p: [26.13, 43.29] },
+    'SA-06': { r: 'منطقة حائل', s: 'حائل', e: 'Hail', p: [27.35, 41.4] },
+    'SA-07': { r: 'منطقة تبوك', s: 'تبوك', e: 'Tabuk', p: [27.9, 37.4] },
+    'SA-08': { r: 'منطقة الحدود الشمالية', s: 'الحدود الشمالية', e: 'Northern Borders', p: [29.85, 43.0] },
+    'SA-09': { r: 'منطقة جازان', s: 'جازان', e: 'Jazan', p: [16.75, 41.15], a: [17.05, 42.55] },
+    'SA-10': { r: 'منطقة نجران', s: 'نجران', e: 'Najran', p: [18.4, 46.6] },
+    'SA-11': { r: 'منطقة الباحة', s: 'الباحة', e: 'Al-Baha', p: [20.1, 38.95], a: [20.05, 41.3] },
+    'SA-12': { r: 'منطقة الجوف', s: 'الجوف', e: 'Al-Jouf', p: [29.7, 39.0] },
+    'SA-14': { r: 'منطقة عسير', s: 'عسير', e: 'Asir', p: [19.27, 42.99] }
   };
+  var ISO_OF = {}; Object.keys(REG_META).forEach(function (k) { ISO_OF[REG_META[k].r] = k; });
+  var KSTEPS = ['#E3E4FA', '#BFC1F2', '#9295E6', '#5A5CD3', '#2121B5'];
+  var KZERO = '#F1F2F5';
+  var KM = { metric: 'all', map: null, key: '' };
   document.querySelectorAll('#kMetric .sl-tab').forEach(function (b) {
     b.addEventListener('click', function () { KM.metric = b.dataset.m; renderKMap(); });
   });
+  var setRegion = function (r) {
+    S.region = r; regionSel.value = r;
+    if (S.dept != null && r && DEPTS[S.dept].region !== r) { S.dept = null; try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+    render(false);
+  };
+  document.getElementById('kReset').addEventListener('click', function () { setRegion(''); });
   var renderKMap = function () {
     var el = document.getElementById('kMap'), t = T(), en = EN();
     document.querySelectorAll('#kMetric .sl-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.m === KM.metric); });
-    var agg = DEPTS.map(function () { return { tot: 0, pl: 0, day: 0, pend: 0 }; });
-    FC.forEach(function (c) {
-      var a = agg[c.dept]; a.tot += c.n;
-      if (c.s === 1) a.pl += c.n;
-      if (c.s === 0 && DATES[c.d] < TODAY) a.pend += c.n;
-      if (c.d === S.day) a.day += c.n;
+    // aggregate by gender/age only, so every region keeps its own value
+    var agg = DEPTS.map(function () { return { tot: 0, pl: 0, day: 0 }; });
+    CUBE.forEach(function (c) {
+      if (!okG(c.g) || !okA(c.a)) return;
+      var a = agg[c.dept]; a.tot += c.n; if (c.s === 1) a.pl += c.n; if (c.d === S.day) a.day += c.n;
     });
     var val = function (a) { return KM.metric === 'played' ? a.pl : KM.metric === 'day' ? a.day : a.tot; };
-    var idx = DEPTS.map(function (d, i) { return i; }).filter(function (i) { return okD(i); });
-    var max = 0, sum = 0, nz = 0;
-    idx.forEach(function (i) { var v = val(agg[i]); if (v > max) max = v; sum += v; if (v) nz++; });
-    var L_ = {
-      all: en ? 'matches in the tournament' : 'مباراة في البطولة',
-      played: en ? 'matches played' : 'مباراة ملعوبة',
-      day: (en ? 'matches on ' : 'مباراة يوم ') + fullDate(DATES[S.day])
+    var reg = {}; Object.keys(REG_META).forEach(function (k) { reg[k] = { tot: 0, pl: 0, day: 0, nd: 0, nz: 0 }; });
+    DEPTS.forEach(function (d, i) { var k = ISO_OF[d.region]; if (!k) return; var r = reg[k], a = agg[i]; r.tot += a.tot; r.pl += a.pl; r.day += a.day; r.nd++; if (a.tot) r.nz++; });
+    var rv = function (k) { return val(reg[k]); };
+    // five quantile classes over the regions that have matches
+    var vals = Object.keys(reg).map(rv).filter(function (v) { return v > 0; }).sort(function (a, b) { return a - b; });
+    var cls = function (v) {
+      if (!v) return -1;
+      var i = 0; while (i < vals.length && vals[i] < v) i++;
+      return Math.min(4, Math.floor(i / Math.max(1, vals.length) * 5));
     };
-    document.getElementById('kSum').innerHTML = '<b>' + n(sum) + '</b>' + esc(L_[KM.metric]) + ' · ' + n(nz) + (en ? ' of ' : ' من ') + n(idx.length) + (en ? ' departments' : ' إدارة');
-    // ranking
-    var order = idx.slice().sort(function (a, b) { return val(agg[b]) - val(agg[a]) || tn(DEPTS[a].name).localeCompare(tn(DEPTS[b].name), en ? 'en' : 'ar'); });
-    var rank = document.getElementById('kRank');
-    rank.innerHTML = order.map(function (i, k) {
-      var v = val(agg[i]);
-      return '<li data-d="' + i + '" tabindex="0"' + (v ? '' : ' class="zero"') + '><span class="i">' + (k + 1) + '</span><span class="nm">' + esc(tn(DEPTS[i].name)) +
-        '<span class="bar"><i style="width:' + (max ? (v / max * 100).toFixed(1) : 0) + '%"></i></span></span><b>' + n(v) + '</b></li>';
+    var selIso = S.region ? ISO_OF[S.region] : null;
+    var rName = function (k) { return en ? REG_META[k].e : REG_META[k].s; };
+    var lblMetric = { all: en ? 'matches in the tournament' : 'مباراة في البطولة', played: en ? 'matches played' : 'مباراة ملعوبة', day: (en ? 'matches on ' : 'مباراة يوم ') + fullDate(DATES[S.day]) };
+    var tipTable = function (a) {
+      return '<table><tr><td>' + (en ? 'Total matches' : 'إجمالي المباريات') + '</td><td><b>' + n(a.tot) + '</b></td></tr>' +
+        '<tr><td>' + (en ? 'Played' : 'الملعوبة') + '</td><td><b>' + n(a.pl) + '</b></td></tr>' +
+        '<tr><td>' + esc(fullDate(DATES[S.day])) + '</td><td><b>' + n(a.day) + '</b></td></tr></table>';
+    };
+    // ---- side summary + list
+    var sum = 0, rank = document.getElementById('kRank'), items;
+    if (!selIso) {
+      Object.keys(reg).forEach(function (k) { sum += rv(k); });
+      document.getElementById('kSum').innerHTML = '<b>' + n(sum) + '</b>' + esc(lblMetric[KM.metric]) + ' · ' + (en ? '13 regions' : '13 منطقة إدارية');
+      setT('kHd', en ? 'Regions — click to explore' : 'المناطق — اضغطي للاستكشاف');
+      items = Object.keys(reg).map(function (k) { return { k: k, v: rv(k), nm: rName(k), sub: n(reg[k].nd) + (en ? ' dept.' : ' إدارة') }; });
+    } else {
+      var di = DEPTS.map(function (d, i) { return i; }).filter(function (i) { return DEPTS[i].region === S.region; });
+      di.forEach(function (i) { sum += val(agg[i]); });
+      document.getElementById('kSum').innerHTML = '<b>' + n(sum) + '</b>' + esc(lblMetric[KM.metric]) + ' · ' + esc(tn(S.region));
+      setT('kHd', en ? 'Education departments — click to open' : 'إدارات التعليم — اضغطي لفتح الجدول');
+      items = di.map(function (i) { return { d: i, v: val(agg[i]), nm: tn(DEPTS[i].name), sub: '' }; });
+    }
+    items.sort(function (a, b) { return b.v - a.v || a.nm.localeCompare(b.nm, en ? 'en' : 'ar'); });
+    var mx = items.length ? Math.max(1, items[0].v) : 1;
+    rank.innerHTML = items.map(function (it, q) {
+      return '<li tabindex="0" ' + (it.k ? 'data-k="' + it.k + '"' : 'data-d="' + it.d + '"') + (it.v ? (S.dept === it.d ? ' class="on"' : '') : ' class="zero"') + '><span class="i">' + (q + 1) + '</span><span class="nm">' + esc(it.nm) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') +
+        '<span class="bar"><i style="width:' + (it.v / mx * 100).toFixed(1) + '%"></i></span></span><b>' + n(it.v) + '</b></li>';
     }).join('');
     rank.querySelectorAll('li').forEach(function (li) {
-      var d = +li.dataset.d;
-      li.addEventListener('click', function () { openDept(d); });
-      li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openDept(d); } });
-      li.addEventListener('mouseenter', function () { if (KM.mk && KM.mk[d]) { KM.mk[d].setStyle({ weight: 2.5, color: '#1B1E1D' }); KM.mk[d].openTooltip(); } });
-      li.addEventListener('mouseleave', function () { if (KM.mk && KM.mk[d]) { KM.mk[d].setStyle({ weight: 1.5, color: '#FFFFFF' }); KM.mk[d].closeTooltip(); } });
+      var go = function () { if (li.dataset.k) setRegion(REG_META[li.dataset.k].r); else openDept(+li.dataset.d); };
+      li.addEventListener('click', go);
+      li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+      li.addEventListener('mouseenter', function () { var k = li.dataset.k; if (k && KM.regL && KM.regL[k]) KM.regL[k].setStyle({ weight: 2.5, color: '#1B1E1D' }); });
+      li.addEventListener('mouseleave', function () { var k = li.dataset.k; if (k && KM.regL && KM.regL[k]) KM.regL[k].setStyle(regStyle(k)); });
     });
-    // legend
-    var sc = el.clientWidth && el.clientWidth < 600 ? 0.6 : 1;
-    var r = function (v) { return v > 0 && max > 0 ? (5 + 21 * Math.sqrt(v / max)) * sc : 4; };
-    var refs = max > 0 ? [max, Math.round(max / 4), Math.round(max / 16)].filter(function (v, k, a) { return v > 0 && a.indexOf(v) === k; }) : [];
-    document.getElementById('kLg').innerHTML = (refs.length ? '<span class="sz">' + refs.slice().reverse().map(function (v) { var d = r(v) * 2; return '<span><i style="width:' + d.toFixed(0) + 'px;height:' + d.toFixed(0) + 'px"></i>' + n(v) + '</span>'; }).join('') + '</span>' : '') +
-      '<span>' + (en ? 'Fewer' : 'أقل') + '<span class="ramp"></span>' + (en ? 'More' : 'أكثر') + '</span>' +
-      '<span><span class="no"></span>' + (en ? 'No matches' : 'لا توجد مباريات') + '</span>';
-    // map
-    if (!window.L) { el.innerHTML = '<div class="sl-empty">—</div>'; return; }
+    document.getElementById('kReset').hidden = !selIso;
+    // ---- legend
+    document.getElementById('kLg').innerHTML = '<span>' + (en ? 'Fewer' : 'أقل') + '<span class="steps">' + KSTEPS.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span>' + (en ? 'More' : 'أكثر') + '</span>' +
+      '<span><span class="no"></span>' + (en ? 'No matches' : 'لا توجد مباريات') + '</span>' +
+      (selIso ? '<span><span class="dot"></span>' + (en ? 'Education department' : 'إدارة تعليم') + '</span>' : '');
+    // ---- map
+    if (!window.L || !window.KSA_GEO) { el.innerHTML = '<div class="sl-empty">—</div>'; return; }
+    function regStyle(k) {
+      var c = cls(rv(k)), sel = k === selIso, dim = selIso && !sel;
+      return { fillColor: c < 0 ? KZERO : KSTEPS[c], fillOpacity: dim ? 0.35 : 1, color: sel ? '#1B1E1D' : '#FFFFFF', weight: sel ? 2.5 : 1.4, opacity: 1, className: 'ksa-reg' };
+    }
     if (!KM.map) {
-      KM.map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 4, maxZoom: 10, attributionControl: true });
-      L.tileLayer('https://{s}.basemap.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(KM.map);
-      KM.layer = L.layerGroup().addTo(KM.map);
+      KM.map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.1, zoomDelta: 0.5, minZoom: 4, maxZoom: 10, attributionControl: true });
+      KM.map.attributionControl.setPrefix(false);
+      KM.map.attributionControl.addAttribution('Boundaries: geoBoundaries (CC BY 4.0)');
+      KM.map.createPane('kOutline'); KM.map.getPane('kOutline').style.zIndex = 420; KM.map.getPane('kOutline').style.pointerEvents = 'none';
+      KM.map.createPane('kLabels'); KM.map.getPane('kLabels').style.zIndex = 640; KM.map.getPane('kLabels').style.pointerEvents = 'none';
+      KM.map.createPane('kDepts'); KM.map.getPane('kDepts').style.zIndex = 650;
+      KM.regL = {};
+      L.geoJSON(KSA_GEO.regions, {
+        style: function (f) { return regStyle(f.properties.iso); },
+        onEachFeature: function (f, lyr) {
+          var k = f.properties.iso; KM.regL[k] = lyr;
+          lyr.on('mouseover', function () { lyr.setStyle({ weight: 2.5, color: '#1B1E1D' }); lyr.bringToFront(); });
+          lyr.on('mouseout', function () { lyr.setStyle(KM.style(k)); });
+          lyr.on('click', function () { setRegion(S.region === REG_META[k].r ? '' : REG_META[k].r); });
+        }
+      }).addTo(KM.map);
+      L.geoJSON(KSA_GEO.outline, { pane: 'kOutline', interactive: false, style: { color: '#14146E', weight: 2.4, fill: false, className: 'ksa-outline', lineJoin: 'round' } }).addTo(KM.map);
+      KM.labels = L.layerGroup().addTo(KM.map);
+      KM.depts = L.layerGroup().addTo(KM.map);
+    }
+    KM.style = regStyle;
+    Object.keys(KM.regL).forEach(function (k) {
+      var lyr = KM.regL[k], r = reg[k];
+      lyr.setStyle(regStyle(k));
+      lyr.unbindTooltip();
+      if (k === selIso) return;
+      lyr.bindTooltip('<div class="h">' + esc(en ? REG_META[k].e + ' Region' : REG_META[k].r) + '</div><div class="r">' + n(r.nd) + (en ? ' education departments' : ' إدارات تعليم') + '</div>' + tipTable(r) +
+        '<div class="go">' + (k === selIso ? (en ? 'Click to show the whole Kingdom' : 'اضغطي للعودة إلى المملكة') : (en ? 'Click to explore the region' : 'اضغطي لاستكشاف المنطقة')) + '</div>', { className: 'sl-ktip', sticky: true, direction: 'top', offset: [0, -12], opacity: 1 });
+    });
+    if (selIso) KM.regL[selIso].bringToFront();
+    // labels
+    KM.labels.clearLayers();
+    Object.keys(REG_META).forEach(function (k) {
+      var m = REG_META[k], c = cls(rv(k)), dim = selIso && k !== selIso;
+      if (k === selIso) return;
+      if (m.a) L.polyline([m.a, [m.p[0] + (m.a[0] - m.p[0]) * 0.35, m.p[1] + 0.6]], { pane: 'kLabels', color: '#8A90A0', weight: 1, interactive: false, opacity: dim ? 0.4 : 0.9 }).addTo(KM.labels);
+      var dark = !m.a && c >= 3;
+      L.marker(m.p, { pane: 'kLabels', interactive: false, keyboard: false, icon: L.divIcon({ className: 'sl-klab', iconSize: [0, 0], html: '<div class="' + (dark ? 'dk' : '') + (dim ? ' fd' : '') + '"><b>' + esc(rName(k)) + '</b><span>' + n(rv(k)) + '</span></div>' }) }).addTo(KM.labels);
+    });
+    // departments inside the selected region
+    KM.depts.clearLayers();
+    if (selIso) {
+      var dmax = 1; DEPTS.forEach(function (d, i) { if (d.region === S.region) dmax = Math.max(dmax, val(agg[i])); });
+      DEPTS.forEach(function (d, i) {
+        if (d.region !== S.region || d.lat == null) return;
+        var a = agg[i], v = val(a), on = S.dept === i;
+        var mk = L.circleMarker([d.lat, d.lon], { pane: 'kDepts', radius: a.tot ? 6 + 10 * Math.sqrt(v / dmax) : 5, color: a.tot ? '#1010BF' : '#9AA0AF', weight: on ? 3.5 : 2, dashArray: a.tot ? null : '2,2', fillColor: on ? '#1010BF' : '#FFFFFF', fillOpacity: 0.95 });
+        mk.bindTooltip('<div class="h">' + esc(tn(d.name)) + '</div><div class="r">' + esc(tn(d.region)) + '</div>' + (a.tot ? tipTable(a) + '<div class="go">' + (en ? 'Click to open the schedule' : 'اضغطي لعرض جدول الإدارة') + '</div>' : '<div class="r">' + esc(t.noMatchesDept) + '</div>'), { className: 'sl-ktip', direction: 'top', offset: [0, -8], opacity: 1 });
+        if (a.tot) mk.on('click', function () { openDept(i); });
+        mk.addTo(KM.depts);
+      });
     }
     KM.map.invalidateSize();
-    KM.layer.clearLayers(); KM.mk = {};
-    var pts = [];
-    idx.slice().sort(function (a, b) { return val(agg[b]) - val(agg[a]); }).forEach(function (i) {
-      var dp = DEPTS[i]; if (dp.lat == null || dp.lon == null) return;
-      var a = agg[i], v = val(a), sel = S.dept === i;
-      var tcol = max ? mix(KM_RAMP[0], KM_RAMP[1], Math.sqrt(v / max)) : KM_RAMP[0];
-      var mk = L.circleMarker([dp.lat, dp.lon], v ? { radius: r(v), color: sel ? '#1B1E1D' : '#FFFFFF', weight: sel ? 2.5 : 1.5, fillColor: tcol, fillOpacity: 0.78 }
-        : { radius: 5, color: '#9AA0AF', weight: 1.5, dashArray: '2,2', fillColor: '#FFFFFF', fillOpacity: 0.9 });
-      var tip = '<div class="h">' + esc(tn(dp.name)) + '</div><div class="r">' + esc(tn(dp.region)) + '</div>' +
-        (a.tot ? '<table><tr><td>' + (en ? 'Total matches' : 'إجمالي المباريات') + '</td><td><b>' + n(a.tot) + '</b></td></tr>' +
-          '<tr><td>' + (en ? 'Played' : 'الملعوبة') + '</td><td><b>' + n(a.pl) + '</b></td></tr>' +
-          '<tr><td>' + esc(fullDate(DATES[S.day])) + '</td><td><b>' + n(a.day) + '</b></td></tr></table><div class="go">' + (en ? 'Click to open the schedule' : 'اضغطي لعرض جدول الإدارة') + '</div>'
-          : '<div class="r">' + esc(t.noMatchesDept) + '</div>');
-      mk.bindTooltip(tip, { className: 'sl-ktip', direction: dp.lat > 27.5 ? 'bottom' : 'top', offset: [0, dp.lat > 27.5 ? r(v) : -r(v)], opacity: 1 });
-      mk.on('mouseover', function () { if (!sel) mk.setStyle({ weight: 2.5, color: '#1B1E1D' }); });
-      mk.on('mouseout', function () { if (!sel) mk.setStyle(v ? { weight: 1.5, color: '#FFFFFF' } : { weight: 1.5, color: '#9AA0AF' }); });
-      if (a.tot) mk.on('click', function () { openDept(i); });
-      mk.addTo(KM.layer); KM.mk[i] = mk; pts.push([dp.lat, dp.lon]);
-    });
-    var key = S.region || '*';
-    if (KM.key !== key || !KM.fitted) {
-      KM.key = key; KM.fitted = true;
-      if (S.region && pts.length) KM.map.fitBounds(pts, { padding: [50, 50], maxZoom: 8 });
-      else KM.map.fitBounds([[16.2, 34.6], [32.2, 55.6]], { padding: [10, 10] });
+    var key = (selIso || '*') + '|' + el.clientWidth;
+    if (KM.key !== key) {
+      KM.key = key;
+      if (selIso) KM.map.fitBounds(KM.regL[selIso].getBounds(), { padding: [40, 40] });
+      else KM.map.fitBounds([[16.3, 34.5], [32.2, 55.7]], { padding: el.clientWidth < 600 ? [2, 2] : [12, 12] });
     }
   };
 
