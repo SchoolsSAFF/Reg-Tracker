@@ -180,6 +180,38 @@ body { margin: 0; background: #130e52; }
 .sl-mk.hl { background: var(--mint); color: var(--deep); border-color: var(--blue); }
 .sl-maplg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--mut); margin-top: 8px; }
 .sl-maplg i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 5px; vertical-align: middle; }
+.sl-kmap-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: stretch; }
+.sl-kmap { height: 540px; background: #EEF0F4; border: 1px solid var(--line); border-radius: 8px; z-index: 0; }
+.sl-kmap .leaflet-tooltip.sl-ktip { font-family: inherit; font-size: 12.5px; color: var(--tx); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 14px rgba(27,30,29,.10); padding: 8px 10px; }
+.sl-ktip .h { font-weight: 700; font-size: 13px; color: var(--tx); }
+.sl-ktip .r { color: var(--mut); font-size: 11.5px; margin-bottom: 4px; }
+.sl-ktip table { border-collapse: collapse; }
+.sl-ktip td { padding: 1px 0; font-size: 12px; color: var(--mut); }
+.sl-ktip td b { color: var(--tx); padding-inline-start: 14px; font-variant-numeric: tabular-nums; }
+.sl-ktip .go { margin-top: 5px; color: var(--blue); font-size: 11px; }
+.sl-kside { display: flex; flex-direction: column; min-width: 0; }
+.sl-ksum { font-size: 12.5px; color: var(--mut); margin-bottom: 8px; line-height: 1.6; }
+.sl-ksum b { color: var(--tx); font-size: 20px; display: block; font-variant-numeric: tabular-nums; }
+.sl-krank { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: auto; flex: 1; max-height: 440px; background: #fff; }
+.sl-krank li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 10px; border-bottom: 1px solid #EEF0F4; font-size: 12.5px; cursor: pointer; }
+.sl-krank li:last-child { border-bottom: 0; }
+.sl-krank li:hover, .sl-krank li.on { background: var(--primary-tint, #ECEDFC); }
+.sl-krank li:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.sl-krank .i { color: var(--mut); font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+.sl-krank .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-krank .bar { display: block; height: 3px; background: #ECEDFC; border-radius: 2px; margin-top: 4px; }
+.sl-krank .bar i { display: block; height: 3px; background: #6E70DE; border-radius: 2px; }
+.sl-krank b { font-variant-numeric: tabular-nums; color: var(--tx); }
+.sl-krank li.zero b { color: var(--mut); font-weight: 400; }
+.sl-kmetric { margin-bottom: 12px; }
+.sl-klg { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 11.5px; color: var(--mut); margin-top: 8px; }
+.sl-klg .sz { display: inline-flex; align-items: flex-end; gap: 6px; }
+.sl-klg .sz span { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.sl-klg .sz i { display: block; border-radius: 50%; background: rgba(16,16,191,.55); border: 1.5px solid #fff; box-shadow: 0 0 0 1px #C9CBF0; }
+.sl-klg .ramp { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(to left, #1010BF, #B9BBF3); vertical-align: middle; margin-inline: 6px; }
+.sl.en .sl-klg .ramp { background: linear-gradient(to right, #B9BBF3, #1010BF); }
+.sl-klg .no { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed #9AA0AF; vertical-align: middle; margin-inline-end: 5px; }
+@media (max-width: 900px) { .sl-kmap-grid { grid-template-columns: minmax(0, 1fr); } .sl-kmap { height: 420px; } .sl-krank { max-height: 320px; } }
 .sl-foot { color: #8e93c4; font-size: 11.5px; text-align: center; margin-top: 10px; }
 @media (prefers-reduced-motion: no-preference) { .sl-dept { animation: slIn .35s ease-out; } @keyframes slIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } } }
 </style>
@@ -262,6 +294,26 @@ body { margin: 0; background: #130e52; }
     </div>
    </div>
   </section>
+
+  <div class="sl-card" id="kmapCard">
+   <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span data-ar>خريطة المباريات على مستوى المملكة</span><span data-en hidden>Matches across the Kingdom</span></h3>
+   <p class="note"><span data-ar>كل دائرة = إدارة تعليم؛ حجمها ولونها حسب عدد المباريات ضمن الفلاتر المختارة. مرّري المؤشر على الدائرة للتفاصيل، واضغطي عليها لفتح جدول الإدارة وخريطة ملاعبها.</span><span data-en hidden>Each circle is an education department, sized and shaded by its number of matches within the selected filters. Hover for details; click to open the department's schedule and venue map.</span></p>
+   <div class="sl-tabs sl-kmetric" id="kMetric" role="tablist">
+    <button class="sl-tab on" data-m="all"><span data-ar>إجمالي المباريات</span><span data-en hidden>All matches</span></button>
+    <button class="sl-tab" data-m="played"><span data-ar>المباريات الملعوبة</span><span data-en hidden>Matches played</span></button>
+    <button class="sl-tab" data-m="day"><span data-ar>اليوم المحدد</span><span data-en hidden>Selected day</span></button>
+   </div>
+   <div class="sl-kmap-grid">
+    <div>
+     <div class="sl-kmap" id="kMap" dir="ltr" aria-label="خريطة المملكة"></div>
+     <div class="sl-klg" id="kLg"></div>
+    </div>
+    <div class="sl-kside">
+     <div class="sl-ksum" id="kSum">—</div>
+     <ul class="sl-krank" id="kRank"></ul>
+    </div>
+   </div>
+  </div>
 
   <div class="sl-foot"><span data-ar>دوري المدارس لكرة القدم — الاتحاد السعودي لكرة القدم</span><span data-en hidden>Schools Football League — Saudi Arabian Football Federation</span></div>
  </div>
@@ -600,6 +652,93 @@ body { margin: 0; background: #130e52; }
     if (S.hl != null && markers[S.hl]) markers[S.hl].openPopup();
   };
 
+  // ---------- Kingdom map ----------
+  var KM = { metric: 'all', map: null, layer: null, key: '' };
+  var KM_RAMP = ['#B9BBF3', '#1010BF'];
+  var mix = function (a, b, t) {
+    var pa = [1, 3, 5].map(function (i) { return parseInt(a.substr(i, 2), 16); }), pb = [1, 3, 5].map(function (i) { return parseInt(b.substr(i, 2), 16); });
+    return '#' + pa.map(function (v, i) { return ('0' + Math.round(v + (pb[i] - v) * t).toString(16)).slice(-2); }).join('');
+  };
+  document.querySelectorAll('#kMetric .sl-tab').forEach(function (b) {
+    b.addEventListener('click', function () { KM.metric = b.dataset.m; renderKMap(); });
+  });
+  var renderKMap = function () {
+    var el = document.getElementById('kMap'), t = T(), en = EN();
+    document.querySelectorAll('#kMetric .sl-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.m === KM.metric); });
+    var agg = DEPTS.map(function () { return { tot: 0, pl: 0, day: 0, pend: 0 }; });
+    FC.forEach(function (c) {
+      var a = agg[c.dept]; a.tot += c.n;
+      if (c.s === 1) a.pl += c.n;
+      if (c.s === 0 && DATES[c.d] < TODAY) a.pend += c.n;
+      if (c.d === S.day) a.day += c.n;
+    });
+    var val = function (a) { return KM.metric === 'played' ? a.pl : KM.metric === 'day' ? a.day : a.tot; };
+    var idx = DEPTS.map(function (d, i) { return i; }).filter(function (i) { return okD(i); });
+    var max = 0, sum = 0, nz = 0;
+    idx.forEach(function (i) { var v = val(agg[i]); if (v > max) max = v; sum += v; if (v) nz++; });
+    var L_ = {
+      all: en ? 'matches in the tournament' : 'مباراة في البطولة',
+      played: en ? 'matches played' : 'مباراة ملعوبة',
+      day: (en ? 'matches on ' : 'مباراة يوم ') + fullDate(DATES[S.day])
+    };
+    document.getElementById('kSum').innerHTML = '<b>' + n(sum) + '</b>' + esc(L_[KM.metric]) + ' · ' + n(nz) + (en ? ' of ' : ' من ') + n(idx.length) + (en ? ' departments' : ' إدارة');
+    // ranking
+    var order = idx.slice().sort(function (a, b) { return val(agg[b]) - val(agg[a]) || tn(DEPTS[a].name).localeCompare(tn(DEPTS[b].name), en ? 'en' : 'ar'); });
+    var rank = document.getElementById('kRank');
+    rank.innerHTML = order.map(function (i, k) {
+      var v = val(agg[i]);
+      return '<li data-d="' + i + '" tabindex="0"' + (v ? '' : ' class="zero"') + '><span class="i">' + (k + 1) + '</span><span class="nm">' + esc(tn(DEPTS[i].name)) +
+        '<span class="bar"><i style="width:' + (max ? (v / max * 100).toFixed(1) : 0) + '%"></i></span></span><b>' + n(v) + '</b></li>';
+    }).join('');
+    rank.querySelectorAll('li').forEach(function (li) {
+      var d = +li.dataset.d;
+      li.addEventListener('click', function () { openDept(d); });
+      li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openDept(d); } });
+      li.addEventListener('mouseenter', function () { if (KM.mk && KM.mk[d]) { KM.mk[d].setStyle({ weight: 2.5, color: '#1B1E1D' }); KM.mk[d].openTooltip(); } });
+      li.addEventListener('mouseleave', function () { if (KM.mk && KM.mk[d]) { KM.mk[d].setStyle({ weight: 1.5, color: '#FFFFFF' }); KM.mk[d].closeTooltip(); } });
+    });
+    // legend
+    var sc = el.clientWidth && el.clientWidth < 600 ? 0.6 : 1;
+    var r = function (v) { return v > 0 && max > 0 ? (5 + 21 * Math.sqrt(v / max)) * sc : 4; };
+    var refs = max > 0 ? [max, Math.round(max / 4), Math.round(max / 16)].filter(function (v, k, a) { return v > 0 && a.indexOf(v) === k; }) : [];
+    document.getElementById('kLg').innerHTML = (refs.length ? '<span class="sz">' + refs.slice().reverse().map(function (v) { var d = r(v) * 2; return '<span><i style="width:' + d.toFixed(0) + 'px;height:' + d.toFixed(0) + 'px"></i>' + n(v) + '</span>'; }).join('') + '</span>' : '') +
+      '<span>' + (en ? 'Fewer' : 'أقل') + '<span class="ramp"></span>' + (en ? 'More' : 'أكثر') + '</span>' +
+      '<span><span class="no"></span>' + (en ? 'No matches' : 'لا توجد مباريات') + '</span>';
+    // map
+    if (!window.L) { el.innerHTML = '<div class="sl-empty">—</div>'; return; }
+    if (!KM.map) {
+      KM.map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 4, maxZoom: 10, attributionControl: true });
+      L.tileLayer('https://{s}.basemap.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(KM.map);
+      KM.layer = L.layerGroup().addTo(KM.map);
+    }
+    KM.map.invalidateSize();
+    KM.layer.clearLayers(); KM.mk = {};
+    var pts = [];
+    idx.slice().sort(function (a, b) { return val(agg[b]) - val(agg[a]); }).forEach(function (i) {
+      var dp = DEPTS[i]; if (dp.lat == null || dp.lon == null) return;
+      var a = agg[i], v = val(a), sel = S.dept === i;
+      var tcol = max ? mix(KM_RAMP[0], KM_RAMP[1], Math.sqrt(v / max)) : KM_RAMP[0];
+      var mk = L.circleMarker([dp.lat, dp.lon], v ? { radius: r(v), color: sel ? '#1B1E1D' : '#FFFFFF', weight: sel ? 2.5 : 1.5, fillColor: tcol, fillOpacity: 0.78 }
+        : { radius: 5, color: '#9AA0AF', weight: 1.5, dashArray: '2,2', fillColor: '#FFFFFF', fillOpacity: 0.9 });
+      var tip = '<div class="h">' + esc(tn(dp.name)) + '</div><div class="r">' + esc(tn(dp.region)) + '</div>' +
+        (a.tot ? '<table><tr><td>' + (en ? 'Total matches' : 'إجمالي المباريات') + '</td><td><b>' + n(a.tot) + '</b></td></tr>' +
+          '<tr><td>' + (en ? 'Played' : 'الملعوبة') + '</td><td><b>' + n(a.pl) + '</b></td></tr>' +
+          '<tr><td>' + esc(fullDate(DATES[S.day])) + '</td><td><b>' + n(a.day) + '</b></td></tr></table><div class="go">' + (en ? 'Click to open the schedule' : 'اضغطي لعرض جدول الإدارة') + '</div>'
+          : '<div class="r">' + esc(t.noMatchesDept) + '</div>');
+      mk.bindTooltip(tip, { className: 'sl-ktip', direction: dp.lat > 27.5 ? 'bottom' : 'top', offset: [0, dp.lat > 27.5 ? r(v) : -r(v)], opacity: 1 });
+      mk.on('mouseover', function () { if (!sel) mk.setStyle({ weight: 2.5, color: '#1B1E1D' }); });
+      mk.on('mouseout', function () { if (!sel) mk.setStyle(v ? { weight: 1.5, color: '#FFFFFF' } : { weight: 1.5, color: '#9AA0AF' }); });
+      if (a.tot) mk.on('click', function () { openDept(i); });
+      mk.addTo(KM.layer); KM.mk[i] = mk; pts.push([dp.lat, dp.lon]);
+    });
+    var key = S.region || '*';
+    if (KM.key !== key || !KM.fitted) {
+      KM.key = key; KM.fitted = true;
+      if (S.region && pts.length) KM.map.fitBounds(pts, { padding: [50, 50], maxZoom: 8 });
+      else KM.map.fitBounds([[16.2, 34.6], [32.2, 55.6]], { padding: [10, 10] });
+    }
+  };
+
   // ---------- language + render ----------
   var applyLang = function () {
     var en = S.lang === 'en';
@@ -621,6 +760,7 @@ body { margin: 0; background: #130e52; }
     renderDaily();
     renderMatrix(scroll !== false);
     renderDept();
+    renderKMap();
   };
 
   fillRegions();
@@ -628,7 +768,7 @@ body { margin: 0; background: #130e52; }
   if (m0 && DEPTS[+m0[1]]) S.dept = +m0[1];
   render(true);
   if (S.dept != null) setTimeout(function () { panel.scrollIntoView({ block: 'start' }); }, 50);
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { renderDaily(); if (map) map.invalidateSize(); }, 150); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { renderDaily(); if (map) map.invalidateSize(); if (KM.map) KM.map.invalidateSize(); }, 150); });
 })();
 </script>
 </body>
