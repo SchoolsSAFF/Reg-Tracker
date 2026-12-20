@@ -1,7 +1,8 @@
 """Results request sheet: the group-stage matches of a date range, ready for the team to fill.
 
-Usage: python3 tools/make_results_sheet.py LIVE_EXPORT.xlsx FROM_DATE TO_DATE OUTPUT.xlsx
+Usage: python3 tools/make_results_sheet.py LIVE_EXPORT.xlsx FROM_DATE TO_DATE OUTPUT.xlsx [--missing]
        (dates as YYYY-MM-DD; FROM = TO for one day)
+       --missing: only matches with no result yet in tools/results_store.json (everything still due).
 The team fills only the three yellow columns; the sheet goes back to build_results.py as is.
 """
 import os, sys
@@ -20,7 +21,9 @@ STATUSES = ['لُعبت', 'انسحاب الفريق الأول', 'انسحاب 
 DAYS = {'Sun': 'الأحد', 'Mon': 'الاثنين', 'Tue': 'الثلاثاء', 'Wed': 'الأربعاء', 'Thu': 'الخميس', 'Fri': 'الجمعة', 'Sat': 'السبت'}
 
 
-def main(src, d1, d2, out):
+def main(src, d1, d2, out, missing=False):
+    import json
+    store = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results_store.json'), encoding='utf-8')) if missing else {}
     rows = []
     wb = load_workbook(src, read_only=True, data_only=True)
     for ws in wb.worksheets:
@@ -33,7 +36,7 @@ def main(src, d1, d2, out):
                 continue
             date = str(r[c['Game Date']])[:10]
             dept = clean(r[c['Sub Education Admin']])
-            if not (d1 <= date <= d2) or dept not in DIDX:
+            if not (d1 <= date <= d2) or dept not in DIDX or clean(r[c['Match ID']]) in store:
                 continue
             rows.append([clean(r[c['Match ID']]), date, DAYS.get(clean(r[c['Day']]), clean(r[c['Day']])), clean(r[c['Game Time (KSA)']])[:5],
                          DEPTS[DIDX[dept]]['region'], dept, 'بنين' if clean(r[c['Gender']]) == 'Male' else 'بنات', clean(r[c['Age Group']]),
@@ -53,7 +56,7 @@ def main(src, d1, d2, out):
         cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
         ws.column_dimensions[cell.column_letter].width = w
     ws.row_dimensions[1].height = 36
-    ws.freeze_panes = ws.cell(2, 2)
+    ws.freeze_panes = 'B2'
     ws.auto_filter.ref = f'A1:{ws.cell(1, len(COLS)).column_letter}{len(rows) + 1}'
     yellow = PatternFill('solid', fgColor='FFF7C2')
     for r in rows:
@@ -94,4 +97,4 @@ def main(src, d1, d2, out):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:5], missing='--missing' in sys.argv[5:])

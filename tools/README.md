@@ -25,6 +25,7 @@ python3 tools/build_from_live.py Football_All_Games_Details_LIVE_YYYY-MM-DD.xlsx
 
 ## نتائج المباريات (`results/`)
 1. ملف الطلب للفريق: `python3 tools/make_results_sheet.py LIVE_EXPORT.xlsx 2026-12-16 2026-12-16 "نتائج 16 ديسمبر.xlsx"`
+   - ملف شامل لكل ما لم تُرصد نتيجته حتى تاريخ معيّن: أضف `--missing`، مثل `python3 tools/make_results_sheet.py LIVE_EXPORT.xlsx 2026-12-13 2026-12-19 "نتائج متبقية.xlsx" --missing`
    (مباريات دور المجموعات في المدة المحددة، والأعمدة الصفراء فقط للتعبئة: أهداف الفريقين وحالة المباراة).
 2. بعد التعبئة: `python3 tools/build_results.py LIVE_EXPORT.xlsx ملف1.xlsx ملف2.xlsx ...`
    (يجمع كل ملفات النتائج؛ الأحدث يتقدم عند تكرار رقم المباراة، ويطبع الصفوف التي تحتاج تصحيحاً).
