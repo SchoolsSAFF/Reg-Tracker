@@ -40,3 +40,12 @@ python3 tools/build_from_live.py Football_All_Games_Details_LIVE_YYYY-MM-DD.xlsx
 ## مواقع الملاعب المعتمدة
 `python3 tools/import_field_locations.py "مواقع_الملاعب_المعتمدة.xlsx"` ← `tools/field_locations.json`
 (الربط بإدارة التعليم واسم الملعب، ويستبعد ما لا إحداثيات له أو ما يقع خارج نطاق الإدارة)، ثم `build_from_live.py`.
+
+
+## التحديث المباشر من لوحة البطولة (بدون ملفات Excel)
+1. تُسحب المباريات من لوحة البطولة (admin-al.dawri-madaris.gg) عبر المتصفح إلى ملف JSON (المباريات بحالتها وحالة اعتماد النتيجة).
+2. `python3 tools/import_panel.py PANEL.json LIVE_EXPORT.xlsx LIVE_محدث.xlsx results_panel.xlsx`
+   - يحدّث التاريخ والوقت والملعب والحالة في نسخة من تصدير LIVE.
+   - يكتب ملف نتائج بالنتائج «المعتمدة» فقط (Approved)؛ النتائج «بانتظار الاعتماد» لا تُنشر.
+   - الفريق الأول = teamId_a في اللوحة؛ «Withdraw» مع lead = الفريق الفائز.
+3. `python3 tools/build_results.py LIVE_محدث.xlsx results_panel.xlsx` ثم `python3 tools/build_from_live.py LIVE_محدث.xlsx`.
