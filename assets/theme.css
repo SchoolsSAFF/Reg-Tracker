@@ -94,6 +94,13 @@ body { background: #F4F5F8; }
 .sl .rs-minor { border-top-color: var(--border); }
 .sl .rs-minor b { color: var(--text-2); }
 .sl .rs-minor span { color: var(--text-3); }
+.sl .rs-minor .pc b { color: var(--text); }
+.sl .rs-minor .pc small, .sl .rs-minor .gs small, .sl .rs-minor .rs-base { color: var(--text-3); }
+.sl .rs-minor .gs > span { color: var(--text-2); }
+.sl .rs-minor .gs em { color: var(--text); }
+.sl .rs-minor .gs i.b { color: var(--boys, #1010BF); }
+.sl .rs-minor .gs i.g { color: var(--girls, #B4209F); }
+.sl .rs-minor .lb span { color: var(--text-2); }
 
 /* ---- cards, headings, legends ---- */
 .sl .sl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }

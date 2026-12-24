@@ -188,10 +188,23 @@ body { margin: 0; background: #130e52; }
 .rs-kpis .sl-kpi.big { grid-column: auto; grid-row: auto; }
 .rs-kpis .sl-kpi:not(.big) { display: flex; flex-direction: column; justify-content: center; align-items: center; }
 @media (max-width: 860px) { .rs-kpis { grid-template-columns: minmax(0, 1fr); } }
-.rs-minor { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); }
-.rs-minor div { display: flex; align-items: baseline; gap: 7px; }
-.rs-minor b { font-size: 16px; font-weight: 700; color: #c9ccff; }
-.rs-minor span { font-size: 12px; color: #9fa3d6; }
+.rs-minor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 0; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); }
+.rs-minor .rs-mi { text-align: center; padding: 0 10px; }
+.rs-minor .rs-mi + .rs-mi { border-inline-start: 1px solid #E3E6EC; }
+.rs-minor .lb { display: block; font-size: 12px; margin-bottom: 4px; }
+.rs-minor .pc { display: flex; justify-content: center; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.rs-minor .pc b { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rs-minor .pc small { font-size: 12px; }
+.rs-minor .gs { display: flex; justify-content: center; gap: 4px 18px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.rs-minor .gs > span { display: inline-flex; align-items: baseline; gap: 5px; }
+.rs-minor .pc b, .rs-minor .gs em { direction: ltr; unicode-bidi: isolate; }
+.rs-minor .gs > span { white-space: nowrap; }
+.rs-minor .gs i { font-style: normal; font-size: 12px; margin-inline-end: 4px; }
+.rs-minor .gs i.b { color: #1010BF; }
+.rs-minor .gs i.g { color: #B4209F; }
+.rs-minor .gs em { font-style: normal; font-weight: 700; font-size: 18px; }
+.rs-minor .rs-base { grid-column: 1 / -1; text-align: center; font-size: 11.5px; margin-top: 2px; }
+@media (max-width: 640px) { .rs-minor { grid-template-columns: minmax(0, 1fr); } .rs-minor .rs-mi + .rs-mi { border-inline-start: 0; border-top: 1px solid #E3E6EC; padding-top: 10px; } }
 .sl-dept-stats div.minor b { font-size: 16px; color: #c9ccff; }
 .sl-dept-stats div.minor span { color: #9fa3d6; font-weight: 400; }
 .rs-legend i.rs-sw { display: inline-block; width: 12px; height: 12px; margin-inline-end: 6px; vertical-align: middle; }
@@ -288,9 +301,10 @@ body { margin: 0; background: #130e52; }
   <section class="sl-kpis rs-kpis" aria-label="المؤشرات">
    <div class="sl-kpi big rs-main"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><div class="n" id="kPlayed">—</div><div class="l"><span data-ar>المباريات الملعوبة</span><span data-en hidden>Matches played</span></div><div class="s" id="kPlayedS">—</div>
     <div class="rs-minor">
-     <div><b id="kWd1">—</b><span data-ar>انسحاب فريق واحد</span><span data-en hidden>One team withdrew</span></div>
-     <div><b id="kWd2">—</b><span data-ar>انسحاب الفريقين</span><span data-en hidden>Both teams withdrew</span></div>
-     <div><b id="kPend">—</b><span data-ar>نتائج لم تُرصد بعد</span><span data-en hidden>Results not yet recorded</span></div>
+     <div class="rs-mi"><span class="lb"><span data-ar>انسحاب فريق واحد</span><span data-en hidden>One team withdrew</span></span><div class="pc"><b id="kWd1P">—</b><small id="kWd1">—</small></div><div class="gs" id="kWd1G"></div></div>
+     <div class="rs-mi"><span class="lb"><span data-ar>انسحاب الفريقين</span><span data-en hidden>Both teams withdrew</span></span><div class="pc"><b id="kWd2P">—</b><small id="kWd2">—</small></div><div class="gs" id="kWd2G"></div></div>
+     <div class="rs-mi"><span class="lb"><span data-ar>نتائج لم تُرصد بعد</span><span data-en hidden>Results not yet recorded</span></span><div class="pc"><b id="kPendP">—</b><small id="kPend">—</small></div><div class="gs" id="kPendG"></div></div>
+     <div class="rs-base" id="kBase">—</div>
     </div>
    </div>
    <div class="sl-kpi"><div class="ki"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="n" id="kUp">—</div><div class="l"><span data-ar>المباريات المتبقية</span><span data-en hidden>Remaining matches</span></div><div class="s" id="kUpS">—</div></div>
@@ -406,8 +420,21 @@ body { margin: 0; background: #130e52; }
   var renderKPIs = function () {
     var t = T(), k = tally(FC), done = k[0] + k[1] + k[2];
     setT('kPlayed', n(k[0])); setT('kPlayedS', t.ofTotal(k.all, pc(k[0], k.all)));
-    setT('kWd1', n(k[1])); setT('kWd2', n(k[2]));
-    setT('kPend', n(k.p)); setT('kUp', n(k.u)); setT('kUpS', t.upS(k[4] + k[5]));
+    // minor KPIs: share of matches already due (played + withdrawals + not recorded), split by gender
+    var due = function (q) { return q[0] + q[1] + q[2] + q.p; };
+    var byG = [0, 1].map(function (g) { return tally(FC.filter(function (c) { return c.g === g; })); });
+    var en = S.lang === 'en';
+    [['kWd1', 1], ['kWd2', 2], ['kPend', 'p']].forEach(function (x) {
+      var id = x[0], key = x[1];
+      setT(id + 'P', pc(k[key], due(k)));
+      setT(id, n(k[key]) + ' ' + t.matches);
+      document.getElementById(id + 'G').innerHTML = [0, 1].filter(function (g) { return byG[g].all > 0; }).map(function (g) {
+        return '<span><i class="' + (g ? 'g' : 'b') + '">' + (g ? t.girls : t.boys) + '</i><em>' + pc(byG[g][key], due(byG[g])) + '</em><small>(' + n(byG[g][key]) + ')</small></span>';
+      }).join('');
+    });
+    setT('kBase', en ? 'Percentages are of matches already due (' + n(due(k)) + '); for boys and girls, of each one\'s matches due.'
+      : 'النسب من المباريات التي حلّ موعدها (' + n(due(k)) + ' مباراة)، وللبنين والبنات من مبارياتهم التي حلّ موعدها.');
+    setT('kUp', n(k.u)); setT('kUpS', t.upS(k[4] + k[5]));
     setT('asof', (D.results_updated || D.updated || '—').split('-').join('/'));
   };
 
